@@ -5,18 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fffaf5">
 <meta name="color-scheme" content="light">
-<meta name="description" content="Create print-ready practical notebook cover pages with a guided step-by-step form, live preview. Download as an A4 PDF.">
+<meta name="description" content="Create print-ready practical notebook cover pages with a guided step-by-step form, live preview. Print it on A4.">
 <title>Saadat Cover Page</title>
 <link rel="icon" href="logo.png">
-<script defer src="lib/html2canvas.min.js"></script>
-<script defer src="lib/jspdf.umd.min.js"></script>
 <style>
+/* Nunito is self-hosted so it is always available when printing (no network needed) */
+@font-face{font-family:'Nunito';font-style:normal;font-weight:200 1000;font-display:block;src:url(fonts/nunito-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-style:italic;font-weight:200 1000;font-display:block;src:url(fonts/nunito-latin-wght-italic.woff2) format('woff2')}
 :root{
   --ink:#1c1410;--ink2:#4a3f38;--mute:#7a6d63;--line:#efe3d8;--bg:#fffaf5;--card:#fff;
   --a1:#ea580c;--a2:#f59e0b;--a3:#fb923c;--warm:#f59e0b;--ok:#16a34a;
   --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);
-  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --serif:Georgia,"Times New Roman",serif;
+  --font:'Nunito',ui-rounded,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --serif:'Nunito',ui-rounded,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -41,7 +42,8 @@ a{color:inherit}
 /* ---------- app shell ---------- */
 .app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
 .bar{display:flex;align-items:center;padding:18px 22px 6px;animation:rise .7s var(--ease) both}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;text-decoration:none}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.01em;text-decoration:none}
+.bar .brand{font-size:1.35rem}
 .brand img{width:30px;height:30px;object-fit:contain}
 
 /* ---------- buttons ---------- */
@@ -65,7 +67,7 @@ a{color:inherit}
 /* ---------- landing ---------- */
 .home{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:12px 20px calc(28px + env(safe-area-inset-bottom))}
 .box{width:min(720px,100%)}
-.hero2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;margin-bottom:26px}
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;margin-bottom:48px}
 .info h1{margin:0 0 10px;font-size:clamp(23px,6.4vw,38px);line-height:1.08;letter-spacing:-.04em;font-weight:800;animation:rise .8s .1s var(--ease) both}
 .info h1 em{font-family:var(--serif);font-weight:400;letter-spacing:-.03em;background:linear-gradient(100deg,#dc2626,var(--a1) 45%,var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .info p{margin:0 0 16px;color:var(--mute);font-size:15px;animation:rise .8s .2s var(--ease) both}
@@ -73,7 +75,7 @@ a{color:inherit}
 .info li{display:flex;align-items:center;gap:8px}
 .info li::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:rgba(22,163,74,.12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316a34a' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat}
 .box>.btn{width:100%;animation:rise .8s .4s var(--ease) both}
-@media(max-width:560px){.hero2{gap:16px;margin-bottom:20px}.info p{font-size:13px;margin-bottom:12px}.info ul{font-size:12.5px;gap:6px}.info li::before{width:16px;height:16px}}
+@media(max-width:560px){.hero2{gap:16px;margin-bottom:36px}.info p{font-size:13px;margin-bottom:12px}.info ul{font-size:12.5px;gap:6px}.info li::before{width:16px;height:16px}}
 .stage{position:relative;width:min(230px,36vw);perspective:1400px;animation:rise 1s .15s var(--ease) both}
 .stack{position:relative;width:100%;aspect-ratio:1/1.4142;transform-style:preserve-3d;transition:transform .5s var(--ease);will-change:transform}
 .sh{position:absolute;inset:0;border-radius:8px;background:#fff;border:1px solid #ecdccb;box-shadow:0 30px 50px -24px rgba(154,52,18,.35)}
@@ -85,14 +87,14 @@ a{color:inherit}
 /* ---------- cover page (used for preview, hero and export) ---------- */
 .cvbox{position:relative;overflow:hidden;flex:none}
 .cvbox>.cv{position:absolute;top:0;left:0;transform-origin:0 0}
-.cv{width:210mm;height:297mm;background:#fff;color:#000;font-family:"Times New Roman",Times,"Liberation Serif",serif;display:flex}
+.cv{width:210mm;height:297mm;background:#fff;color:#000;font-family:var(--font);display:flex}
 .cv .outer{padding:5mm;border:1px solid #000;width:100%;height:100%}
 .cv .inner{border:2px solid #000;width:100%;height:100%;position:relative;overflow:hidden}
 .cv .wm{position:absolute;top:50%;left:50%;width:150mm;height:150mm;transform:translate(-50%,-50%);object-fit:contain;opacity:.12;z-index:1}
 .cv .content{position:relative;z-index:2;width:100%;height:100%;display:flex;flex-direction:column;padding:10mm}
 .cv .head{display:flex;justify-content:space-between;align-items:flex-start;gap:6mm}
-.cv .head h1{font-family:Arial,Helvetica,sans-serif;font-size:22pt;font-weight:bold;margin:10mm 1mm 1mm 5mm;letter-spacing:1px;text-transform:uppercase;color:#000}
-.cv .head p{font-family:Arial,Helvetica,sans-serif;font-size:22pt;margin:1mm 1mm 1mm 5mm}
+.cv .head h1{font-size:22pt;font-weight:bold;margin:10mm 1mm 1mm 5mm;letter-spacing:1px;text-transform:uppercase;color:#000}
+.cv .head p{font-size:22pt;margin:1mm 1mm 1mm 5mm}
 .cv .logo{width:37mm;height:auto;flex:none;margin:10mm 5mm 1mm 1mm}
 .cv .cbody{flex-grow:1;display:flex;flex-direction:column;margin:1mm}
 .cv .ctitle{font-size:22pt;font-weight:bold;margin:15mm 1mm 1mm 5mm;min-height:1.2em}
@@ -111,18 +113,15 @@ a{color:inherit}
 .modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:rgba(28,15,8,.5);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);opacity:0;transition:opacity .4s ease,backdrop-filter .5s,-webkit-backdrop-filter .5s}
 .modal[hidden]{display:none}
 .modal.open{opacity:1;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.mc{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,auto);width:min(500px,100%);max-height:calc(100dvh - 32px);background:#fff;border-radius:32px;overflow:hidden;box-shadow:0 50px 120px -30px rgba(40,15,0,.65);transform:translateY(46px) scale(.93);opacity:0;transition:transform .65s var(--spring),opacity .35s}
+.mc{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,auto);width:min(620px,100%);max-height:calc(100dvh - 32px);background:#fff;border-radius:32px;overflow:hidden;box-shadow:0 50px 120px -30px rgba(40,15,0,.65);transform:translateY(46px) scale(.93);opacity:0;transition:transform .65s var(--spring),opacity .35s}
 .modal.open .mc{transform:none;opacity:1}
-.ml{display:flex;flex-direction:column;min-width:0;min-height:0;padding:22px 28px 22px}
+.ml{display:flex;flex-direction:column;min-width:0;min-height:min(640px,calc(100dvh - 32px));padding:28px 36px 26px}
 .mh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}
 .mh .brand{font-size:14px}.mh .brand img{width:26px;height:26px}
 .mh .r{display:flex;align-items:center;gap:6px}
 .sv{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--mute);font-weight:500;margin-right:6px}
 .sv i{width:7px;height:7px;border-radius:50%;background:var(--ok);transition:background .3s}
 .sv.busy i{background:var(--warm)}
-.tb{background:none;border:0;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:600;color:var(--mute);transition:background .2s,color .2s}
-.tb:hover{background:#f8eee4;color:var(--ink)}
-.tb.warn{background:#fee2e2;color:#b91c1c}
 .x{width:38px;height:38px;border-radius:50%;border:0;background:#f8eee4;display:grid;place-items:center;transition:transform .4s var(--spring),background .2s}
 .x:hover{background:#f1e2d3;transform:rotate(90deg)}
 .x svg{width:16px;height:16px;stroke:var(--ink);stroke-width:2.2;fill:none;stroke-linecap:round}
@@ -132,7 +131,7 @@ a{color:inherit}
 .prog button i{position:absolute;left:0;top:7px;height:4px;width:100%;border-radius:9px;background:linear-gradient(90deg,var(--a1),var(--a2));transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
 .prog button.on i{transform:scaleX(1)}
 .prog button:hover::before{background:#ebdccd}
-.mb{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:4px 6px 12px 4px;margin:0 -6px 0 -4px;scrollbar-width:thin}
+.mb{flex:1;min-height:320px;overflow-y:auto;overflow-x:hidden;padding:4px 6px 12px 4px;margin:0 -6px 0 -4px;scrollbar-width:thin}
 #panel{will-change:transform,opacity}
 .sh1{display:flex;align-items:center;gap:16px;margin-bottom:24px}
 .sh1 .t{width:54px;height:54px;border-radius:18px;flex:none;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 12px 24px -10px rgba(234,88,12,.7)}
@@ -145,7 +144,7 @@ a{color:inherit}
 .fld.full{grid-column:1/-1}
 .fld label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin:0 0 7px}
 .fld label span{font-weight:500;color:var(--mute)}
-.inp{width:100%;height:52px;border:1.5px solid var(--line);border-radius:15px;padding:0 16px;font-size:16px;background:#fffcf9;transition:border-color .2s,box-shadow .25s,background .2s,transform .25s var(--ease)}
+.inp{width:100%;height:56px;border:1.5px solid var(--line);border-radius:15px;padding:0 16px;font-size:16px;background:#fffcf9;transition:border-color .2s,box-shadow .25s,background .2s,transform .25s var(--ease)}
 .inp::placeholder{color:#b9a99b}
 .inp:hover{border-color:#e8d8c8}
 .inp:focus{outline:0;border-color:var(--a1);background:#fff;box-shadow:0 0 0 5px rgba(234,88,12,.13);transform:translateY(-1px)}
@@ -166,6 +165,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:44px;background
 .sumg{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
 .sumg button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;min-width:0;transition:transform .3s var(--ease),border-color .2s,box-shadow .3s;animation:rise .5s var(--ease) both;animation-delay:calc(var(--i)*40ms + 100ms)}
 .sumg button:hover{transform:translateY(-2px);border-color:#f0c8a2;box-shadow:0 10px 20px -12px rgba(154,52,18,.4)}
+.sumg button[data-fk="reg-no"]{grid-column:1/-1}
 .sumg small{font-size:11px;color:var(--mute);font-weight:600}
 .sumg span{font-size:14px;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sumg .miss span{color:#c2410c}
@@ -183,8 +183,9 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:44px;background
 /* ---------- responsive ---------- */
 @media(max-width:760px){
   .modal{padding:12px}
-  .mc{width:min(500px,100%);max-height:calc(100dvh - 24px);border-radius:28px}
-  .ml{padding:18px 18px 16px}
+  .mc{width:min(620px,100%);max-height:calc(100dvh - 24px);border-radius:28px}
+  .ml{padding:18px 18px 16px;min-height:0}
+  .mb{min-height:0}
   .mh{margin-bottom:12px}.mh .brand span,.sv{display:none}
   .x{width:36px;height:36px}
   .prog{margin-bottom:16px}
@@ -215,18 +216,16 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:44px;background
 .mc.mini .res{display:flex}
 .res h3{margin:18px 0 4px;font-size:22px;letter-spacing:-.03em}
 .res p{margin:0;color:var(--mute);font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rx{position:absolute;top:16px;right:16px}
+.rx{position:absolute;top:16px;right:16px;z-index:2}
 .rbusy,.rdone,.rerr{display:none;flex-direction:column;align-items:center;width:100%}
 .res[data-s=busy] .rbusy,.res[data-s=done] .rdone,.res[data-s=error] .rerr{display:flex;animation:rise .5s var(--ease) both}
-.orb{position:relative;width:120px;height:120px}
-.orb svg{position:absolute;inset:0;transform:rotate(-90deg)}
-.orb circle{fill:none;stroke-width:5;stroke-linecap:round}
-.orb .trk{stroke:var(--line)}
-.orb .arc{stroke:var(--a1);stroke-dasharray:327;stroke-dashoffset:245;transform-origin:60px 60px;animation:orbit 1.3s linear infinite}
-@keyframes orbit{to{transform:rotate(360deg)}}
-.docm{position:absolute;left:50%;top:50%;width:46px;height:62px;translate:-50% -50%;border-radius:6px;background:#fff;border:2px solid var(--a1);padding:10px 7px;display:flex;flex-direction:column;gap:6px;box-shadow:0 8px 18px -8px rgba(234,88,12,.5);animation:bob 1.6s ease-in-out infinite}
+.docm{position:relative;width:46px;height:62px;border-radius:6px;background:#fff;border:2px solid var(--a1);padding:10px 7px;display:flex;flex-direction:column;gap:6px;box-shadow:0 8px 18px -8px rgba(234,88,12,.5);animation:bob 1.6s ease-in-out infinite}
 .docm i{display:block;height:3px;border-radius:2px;background:#f3cfae;transform-origin:left;animation:line 1.3s var(--ease) infinite}
 .docm i:nth-child(2){animation-delay:.15s}.docm i:nth-child(3){animation-delay:.3s;width:70%}.docm i:nth-child(4){animation-delay:.45s;width:50%}
+.rbusy{min-height:150px;justify-content:center}
+.pbar{width:100%;height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:22px}
+.pbar i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,var(--a1),var(--a2));transform:scaleX(0);transform-origin:left;will-change:transform}
+.ppct{margin-top:8px;font-size:12px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
 @keyframes line{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
 @keyframes bob{50%{transform:translateY(-4px)}}
 .tick{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 18px 34px -12px rgba(234,88,12,.65);animation:pop .6s var(--spring) both}
@@ -246,11 +245,12 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:44px;background
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
 }
 @media print{
-  @page{size:A4;margin:0}
-  html,body{background:#fff!important;overflow:visible!important}
+  @page{size:210mm 297mm;margin:0}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{background:#fff!important;overflow:visible!important;margin:0!important;padding:0!important}
   body>*:not(#exportHost){display:none!important}
   #exportHost{position:static!important;opacity:1!important;width:210mm;height:297mm}
-  #exportHost .cv{transform:none!important;height:296.5mm;overflow:hidden}
+  #exportHost .cv{transform:none!important;height:296.5mm;overflow:hidden;font-family:'Nunito',ui-rounded,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
 }
 </style>
 </head>
@@ -264,7 +264,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:44px;background
       <div class="info">
         <h1>Practical cover pages, <em>done in a minute.</em></h1>
         <p>Answer a few quick steps and get a clean A4 cover for your notebook.</p>
-        <ul><li>Step-by-step form</li><li>Print-ready A4 PDF</li><li>Stays on your device</li></ul>
+        <ul><li>Step-by-step form</li><li>Print-ready A4 cover</li><li>Stays on your device</li></ul>
       </div>
       <div class="stage" id="stage" aria-hidden="true">
         <div class="stack" id="stack">
@@ -286,7 +286,6 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:44px;background
         <div class="r">
           <span class="sv" id="sv"><i></i><span id="svt">Saved</span></span>
           <button class="hold" id="hold" type="button" aria-label="Hold to preview"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Preview</button>
-          <button class="tb" id="clear" type="button">Clear all</button>
           <button class="x" id="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         </div>
       </div>
@@ -300,26 +299,18 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:44px;background
     </div>
     <section class="res" id="res" aria-live="polite">
       <button class="x rx" id="rclose" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      <div class="rbusy">
-        <div class="orb"><svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52"/></svg><div class="docm"><i></i><i></i><i></i><i></i></div></div>
-        <h3>Creating your cover…</h3><p>Getting the A4 page ready</p>
-      </div>
       <div class="rdone">
         <div class="tick"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></div>
-        <h3>Your cover is ready</h3><p id="rname"></p>
-        <div class="racts"><button class="btn" id="rprev" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Preview</button><button class="btn pri" id="rdl" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>Download</button></div>
-        <div class="rlinks"><button class="link" id="redit" type="button">Edit details</button><button class="link" id="rprint" type="button">Print</button></div>
-      </div>
-      <div class="rerr">
-        <h3>Could not create the PDF</h3><p>Please try again, or print it instead.</p>
-        <div class="racts"><button class="btn" id="rback" type="button">Back</button><button class="btn pri" id="rretry" type="button">Try again</button></div>
+        <h3>Your cover is ready</h3><p id="rname">A4 &middot; ready to print</p>
+        <div class="racts"><button class="btn" id="rprev" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Preview</button><button class="btn pri" id="rprint" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Print</button></div>
+        <div class="rlinks"><button class="link" id="redit" type="button">Edit details</button></div>
       </div>
     </section>
   </div>
 </div>
 <div class="lb" id="lb" hidden>
   <div class="lbs" id="lbs"><div class="cvbox" id="lbBox"></div></div>
-  <div class="lbf"><button class="btn" id="lbclose" type="button">Close</button><button class="btn pri" id="lbdl" type="button">Download</button></div>
+  <div class="lbf"><button class="btn" id="lbclose" type="button">Close</button><button class="btn pri" id="lbprint" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Print</button></div>
 </div>
 
 <div id="exportHost" aria-hidden="true"></div>
@@ -366,7 +357,7 @@ const DEF=()=>({...Object.fromEntries(FIELDS.map(f=>[f,''])),title:DEFTITLE});
 let S={draft:DEF()},saveT;
 try{
   const v=JSON.parse(localStorage.getItem(KEY));
-  if(v&&v.draft)S.draft=Object.assign(DEF(),v.draft);
+  if(v&&v.draft){S.draft=Object.assign(DEF(),v.draft);S.created=!!v.created}
   else{ // migrate: keep personal data, drop the old pre-filled values
     const o=JSON.parse(localStorage.getItem(OLD)),d=o&&o.draft;
     if(d){FIELDS.forEach(f=>{if(d[f])S.draft[f]=d[f]});
@@ -402,8 +393,6 @@ const ICON={
   brush:'<svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.6L20 9l-4.2 3.8L17 19l-5-3-5 3 1.2-6.2L4 9l5.6-.4z"/></svg>',
   check:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>'
 };
-const YEARS=['Hons. 1st year','Hons. 2nd year','Hons. 3rd year','Hons. 4th year','Masters'];
-const TITLES=['Practical Notebook','Lab Report','Assignment','Project Report'];
 const STEPS=[
  {id:'course',t:'Course details',s:'Which subject is this notebook for?',ic:'book',fields:[
    {k:'department',l:'Department',ph:'e.g. Physics',full:1,list:'depts'},
@@ -412,13 +401,13 @@ const STEPS=[
    {k:'session',l:'Session',ph:'e.g. 2023-24'}]},
  {id:'you',t:'About you',s:'Your name and the year you are in.',ic:'user',fields:[
    {k:'name',l:'Full name',ph:'Your full name',full:1},
-   {k:'academic-year',l:'Academic year',ph:'e.g. Hons. 1st year',full:1,chips:YEARS}]},
+   {k:'academic-year',l:'Academic year',ph:'e.g. Hons. 1st year',full:1}]},
  {id:'ids',t:'Your numbers',s:'Exam, class and registration details.',ic:'hash',fields:[
    {k:'exam-code',l:'Examination code',ph:'e.g. 2201',mode:'numeric'},
    {k:'class-roll',l:'Class roll no.',ph:'e.g. 50',mode:'numeric'},
    {k:'reg-no',l:'Registration no.',ph:'e.g. 20230001',mode:'numeric',full:1}]},
  {id:'style',t:'Cover title',s:'What should the cover say?',ic:'brush',custom:'style'},
- {id:'done',t:'Review & download',s:'One last look, then it is yours.',ic:'check',custom:'review'}
+ {id:'done',t:'Review & print',s:'One last look, then it is yours.',ic:'check',custom:'review'}
 ];
 const LAST=STEPS.length-1;
 const REQ=[['name','Name'],['course-title','Course title'],['course-code','Course code'],['exam-code','Examination code'],['class-roll','Class roll no.'],['reg-no','Registration no.']];
@@ -427,9 +416,9 @@ const stepOf=k=>{const i=STEPS.findIndex(s=>s.fields&&s.fields.some(f=>f.k===k))
 const missing=()=>REQ.filter(r=>!(S.draft[r[0]]||'').trim());
 let cur=0,busy=false,ack=false;
 
-const fieldHTML=(f,i)=>`<div class="fld${f.full?' full':''}" style="--i:${i}"><label for="f-${f.k}">${f.l}</label><input class="inp" id="f-${f.k}" data-k="${f.k}" type="text" placeholder="${esc(f.ph||'')}" autocomplete="off" maxlength="70"${f.mode?` inputmode="${f.mode}"`:''}${f.list?` list="${f.list}"`:''}>${f.chips?`<div class="chips" data-for="${f.k}">${f.chips.map(c=>`<button type="button" class="cp" data-v="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('')}</div>`:''}</div>`;
+const fieldHTML=(f,i)=>`<div class="fld${f.full?' full':''}" style="--i:${i}"><label for="f-${f.k}">${f.l}</label><input class="inp" id="f-${f.k}" data-k="${f.k}" type="text" placeholder="${esc(f.ph||'')}" autocomplete="off" maxlength="70"${f.mode?` inputmode="${f.mode}"`:''}${f.list?` list="${f.list}"`:''}></div>`;
 function styleHTML(){
-  return `<div class="fld full" style="--i:0"><label for="f-title">Cover title</label><input class="inp" id="f-title" data-k="title" type="text" maxlength="40" placeholder="Practical Notebook" autocomplete="off"><div class="chips" data-for="title">${TITLES.map(c=>`<button type="button" class="cp" data-v="${c}" aria-pressed="false">${c}</button>`).join('')}</div></div>`;
+  return `<div class="fld full" style="--i:0"><label for="f-title">Cover title</label><input class="inp" id="f-title" data-k="title" type="text" maxlength="40" placeholder="Practical Notebook" autocomplete="off"></div>`;
 }
 function reviewHTML(){
   const m=missing();
@@ -444,21 +433,19 @@ function panelHTML(i){
   if(st.custom==='review')return head+reviewHTML();
   return head+`<div class="fgrid">${st.fields.map(fieldHTML).join('')}</div>`;
 }
-function syncChips(k){$$(`.chips[data-for="${k}"] .cp`).forEach(c=>c.setAttribute('aria-pressed',String((S.draft[k]||'').trim()===c.dataset.v)))}
 function onField(k,v){
   S.draft[k]=v;ack=false;
-  repaint();saving();syncChips(k);updateNext();
+  repaint();saving();updateNext();
 }
 function bind(){
   const p=$('#panel');
   $$('input.inp',p).forEach(inp=>{
-    const k=inp.dataset.k;inp.value=S.draft[k]||'';syncChips(k);
+    const k=inp.dataset.k;inp.value=S.draft[k]||'';
     inp.addEventListener('input',()=>onField(k,inp.value));
     inp.addEventListener('focus',()=>hl(k));inp.addEventListener('blur',()=>hl(null));
     inp.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();
       const all=$$('input.inp',p),i=all.indexOf(inp);if(i<all.length-1)all[i+1].focus();else next()});
   });
-  $$('.chips[data-for] .cp',p).forEach(c=>c.onclick=()=>{const k=c.parentElement.dataset.for,inp=$('#f-'+k);inp.value=c.dataset.v;onField(k,c.dataset.v);inp.focus()});
   $$('[data-go]',p).forEach(b=>b.onclick=()=>{const fk=b.dataset.fk;go(+b.dataset.go).then(()=>{const i=$('#f-'+fk);if(i)i.focus()})});
 }
 
@@ -466,7 +453,7 @@ function bind(){
 $('#prog').innerHTML=STEPS.map((s,i)=>`<button type="button" role="tab" aria-label="Step ${i+1}: ${s.t}" data-i="${i}"><i></i></button>`).join('');
 $$('#prog button').forEach(b=>b.onclick=()=>go(+b.dataset.i));
 const nextLabel=()=>cur<LAST?'Continue <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
-  :`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>${missing().length&&ack?'Create anyway':'Create cover'}`;
+  :`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg>${missing().length&&ack?'Create anyway':'Create cover'}`;
 function updateNext(){const n=$('#next');if(!n.disabled)n.innerHTML=nextLabel()}
 function chrome(){
   $$('#prog button').forEach((b,i)=>{b.classList.toggle('on',i<=cur);b.setAttribute('aria-selected',i===cur)});
@@ -489,28 +476,18 @@ function guarded(run){
   ack=true;updateNext();const w=$('#warn');if(w){w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake')}
   toast('Some details are empty. Tap again to continue anyway.');
 }
-let clr;$('#clear').onclick=function(){
-  if(!this.classList.contains('warn')){this.classList.add('warn');this.textContent='Tap again to clear';clr=setTimeout(()=>{this.classList.remove('warn');this.textContent='Clear all'},3000);return}
-  clearTimeout(clr);this.classList.remove('warn');this.textContent='Clear all';
-  S.draft=DEF();ack=false;persist();repaint();$('#panel').innerHTML=panelHTML(cur);bind();chrome();toast('All details cleared');
-};
 
-/* ================= PDF + RESULT ================= */
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-let pdfDoc=null,pdfName='Cover.pdf';
-async function buildPdf(){
-  if(!window.html2canvas||!window.jspdf)throw new Error('libs');
-  const coarse=matchMedia('(pointer:coarse)').matches;
-  const job=(async()=>{
-    const canvas=await html2canvas(exp.el,{scale:coarse?2:3,useCORS:true,logging:false,scrollX:0,scrollY:0,backgroundColor:'#ffffff',onclone:d=>{const h=d.getElementById('exportHost');h.style.cssText='position:static;opacity:1;width:210mm;height:297mm'}});
-    const pdf=new window.jspdf.jsPDF('p','mm','a4');
-    pdf.addImage(canvas.toDataURL('image/jpeg',.95),'JPEG',0,0,210,297,'','FAST');
-    return pdf;
-  })();
-  return Promise.race([job,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),30000))]);
-}
+/* ================= RESULT + PRINT ================= */
 const mc=$('#mc'),res=$('#res');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+// logo as data URL so the printed copy never depends on a late network fetch
 fetch('logo.png').then(r=>r.blob()).then(b=>new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(b)})).then(u=>$$('img',exp.el).forEach(i=>i.src=u)).catch(()=>{});
+function fileName(){
+  const clean=v=>(v||'').trim().replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim();
+  const dept=clean(S.draft.department),who=clean(S.draft.name);
+  // e.g. "Physics practical cover for Ayaan"
+  return (dept?dept+' practical cover':'Practical cover')+(who?' for '+who:'');
+}
 function morph(mini){
   const a=mc.getBoundingClientRect();
   mc.style.transition='none';mc.style.width=a.width+'px';mc.style.height=a.height+'px';
@@ -522,29 +499,38 @@ function morph(mini){
   mc.style.width=b.width+'px';mc.style.height=b.height+'px';
   clearTimeout(morph.t);morph.t=setTimeout(()=>{mc.style.cssText=''},700);
 }
-async function create(){
+function create(){
   if(!mc.classList.contains('mini'))morph(true);
-  res.dataset.s='busy';
-  const t0=Date.now();
-  try{
-    const doc=await buildPdf();
-    const n=[S.draft.name,S.draft['course-code']||'Practical'].map(s=>(s||'').trim().replace(/[^\p{L}\p{N}._-]+/gu,'_')).filter(Boolean).join('_');
-    pdfDoc=doc;pdfName=n+'_Cover.pdf';
-    await sleep(Math.max(0,1700-(Date.now()-t0)));
-    $('#rname').textContent=pdfName;res.dataset.s='done';
-  }catch(e){console.error(e);await sleep(Math.max(0,800-(Date.now()-t0)));res.dataset.s='error'}
+  $('#rname').textContent='A4 \u00b7 ready to print';
+  res.dataset.s='done';
+  S.created=true;persist(); // survives a refresh or closing the tab
 }
-function download(){if(!pdfDoc)return;pdfDoc.save(pdfName);toast('PDF downloaded');burst($('#lb').hidden?$('#rdl'):$('#lbdl'))}
-function backToForm(){if(mc.classList.contains('mini'))morph(false);delete res.dataset.s}
+function showReady(){ // restore the "ready" card without animation
+  mc.classList.add('mini');mc.style.cssText='';
+  $('#rname').textContent='A4 \u00b7 ready to print';res.dataset.s='done';
+}
+async function printCover(){
+  repaint();
+  // make sure the fonts and logo are really loaded before the print preview is taken
+  try{
+    await Promise.all(['400 18pt Nunito','700 22pt Nunito','italic 400 18pt Nunito'].map(f=>document.fonts.load(f)));
+    await document.fonts.ready;
+  }catch(_){}
+  await Promise.all($$('img',exp.el).map(i=>i.decode?i.decode().catch(()=>{}):0));
+  const old=document.title;document.title=fileName(); // used as the file name when saving as PDF
+  const restore=()=>{document.title=old;removeEventListener('afterprint',restore)};
+  addEventListener('afterprint',restore);
+  window.print();
+}
+function backToForm(){S.created=false;persist();if(mc.classList.contains('mini'))morph(false);delete res.dataset.s}
 function openLb(){
   paint(big,S.draft);$('#lb').hidden=false;requestAnimationFrame(()=>fit($('#lbBox')));
 }
 function closeLb(){$('#lb').hidden=true}
 const big=mountCover($('#lbBox'));
 new ResizeObserver(()=>fit($('#lbBox'))).observe($('#lbs'));
-$('#rdl').onclick=download;$('#lbdl').onclick=download;$('#rprev').onclick=openLb;$('#lbclose').onclick=closeLb;
-$('#redit').onclick=backToForm;$('#rback').onclick=backToForm;$('#rretry').onclick=create;
-$('#rprint').onclick=()=>window.print();$('#rclose').onclick=()=>closeModal();
+$('#rprint').onclick=printCover;$('#lbprint').onclick=printCover;$('#rprev').onclick=openLb;$('#lbclose').onclick=closeLb;
+$('#redit').onclick=backToForm;$('#rclose').onclick=()=>closeModal();
 function burst(el){
   if(RM)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,cols=['#ea580c','#f59e0b','#fb923c','#dc2626','#fcd34d','#16a34a'];
   for(let i=0;i<26;i++){const c=document.createElement('i');c.className='cf';c.style.left=cx+'px';c.style.top=cy+'px';c.style.background=cols[i%cols.length];document.body.appendChild(c);
@@ -572,13 +558,14 @@ function openModal(step=0){
   modal.hidden=false;document.body.classList.add('lock');
   cur=-1;$('#panel').innerHTML='';
   repaint();go(step);
+  if(S.created)showReady();
   requestAnimationFrame(()=>{fit(pvBox);requestAnimationFrame(()=>{modal.classList.add('open');fit(pvBox);
-    if(matchMedia('(pointer:fine)').matches)setTimeout(()=>{const i=$('#panel input');if(i)i.focus()},520)})});
+    if(!S.created&&matchMedia('(pointer:fine)').matches)setTimeout(()=>{const i=$('#panel input');if(i)i.focus()},520)})});
 }
 function closeModal(){
   if(modal.hidden)return;
   if(location.hash==='#create'||location.hash==='#edit')history.replaceState(null,'',location.pathname+location.search);
-  persist();closeLb();modal.classList.remove('open');document.body.classList.remove('lock');
+  S.created=false;persist();closeLb();modal.classList.remove('open');document.body.classList.remove('lock');
   closing=setTimeout(()=>{modal.hidden=true;mc.classList.remove('mini');mc.style.cssText='';delete res.dataset.s;if(lastFocus&&lastFocus.focus)lastFocus.focus()},RM?0:450);
 }
 $('#close').onclick=closeModal;
@@ -601,6 +588,7 @@ addEventListener('hashchange',route);addEventListener('popstate',route);
 })();
 
 repaint();route();
+if(S.created&&modal.hidden)openModal(0); // reopen the ready card after a refresh
 </script>
 </body>
 </html>
