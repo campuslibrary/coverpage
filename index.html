@@ -17,12 +17,15 @@
 /* Nunito is self-hosted so it is always available when printing (no network needed) */
 @font-face{font-family:'Nunito';font-style:normal;font-weight:200 1000;font-display:block;src:url(fonts/nunito-latin-wght-normal.woff2) format('woff2')}
 @font-face{font-family:'Nunito';font-style:italic;font-weight:200 1000;font-display:block;src:url(fonts/nunito-latin-wght-italic.woff2) format('woff2')}
+/* Bangla text: only Bengali characters use this font; everything else keeps Nunito.
+   Put your textbook Bangla font in fonts/ as bangla.woff2 or bangla.ttf (otherwise the device's own Bangla font is used). */
+@font-face{font-family:'BanglaBook';font-style:normal;font-weight:400;font-display:block;unicode-range:U+0980-09FF,U+200C-200D,U+25CC;src:url(fonts/bangla.woff2) format('woff2'),url(fonts/bangla.ttf) format('truetype')}
 :root{
   --ink:#1c1410;--ink2:#4a3f38;--mute:#7a6d63;--line:#efe3d8;--bg:#fffaf5;--card:#fff;
   --a1:#ea580c;--a2:#f59e0b;--a3:#fb923c;--warm:#f59e0b;--ok:#16a34a;
   --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);
-  --font:'Nunito',ui-rounded,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
-  --serif:'Nunito',ui-rounded,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --font:'Nunito','BanglaBook','Noto Sans Bengali','Hind Siliguri','Nirmala UI','Kohinoor Bangla','Bangla Sangam MN',ui-rounded,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --serif:var(--font);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -99,6 +102,7 @@ a{color:inherit}
 .cv .in{z-index:1}
 .cv [data-f="department"]:empty{display:inline-block;min-width:30mm;border-bottom:.3mm dotted currentColor}
 .cv .hl{background:rgba(234,88,12,.22)}
+.cv .bn{letter-spacing:0!important;font-feature-settings:normal}
 .cv dl{margin:0}
 .cv dd{margin:0}
 
@@ -172,6 +176,11 @@ a{color:inherit}
 .k-exp.t-minimal dl{margin-top:3mm}
 .k-exp.t-minimal .dr{padding:2mm 0}
 .k-exp.t-minimal .bot dl{margin-top:0}
+/* Bangla static labels: uppercase/letter-spacing/italic are English-script conventions that
+   distort Bengali conjuncts, so neutralize them wherever the cover language is Bangla. */
+.cv.lang-bn .col,.cv.lang-bn .loc,.cv.lang-bn .ell,.cv.lang-bn .ttl,.cv.lang-bn .lab,
+.cv.lang-bn .dept,.cv.lang-bn .bot h4,.cv.lang-bn .en .no small,.cv.lang-bn .nm small,
+.cv.lang-bn .sub,.cv.lang-bn .exn .l,.cv.lang-bn .r .l,.cv.lang-bn dt{letter-spacing:0!important;text-transform:none!important;font-style:normal!important}
 #exportHost{position:fixed;left:0;top:0;width:210mm;height:297mm;opacity:0;pointer-events:none;z-index:-1}
 
 /* ---------- modal ---------- */
@@ -229,6 +238,14 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:44px;background
 .opt span{font-size:12.5px;color:var(--mute);font-weight:500;line-height:1.35}
 .opt[aria-pressed=true]{border-color:var(--a1);background:#fff7ed;box-shadow:0 0 0 4px rgba(234,88,12,.12)}
 .opt[aria-pressed=true] svg{stroke:var(--a1)}
+.langltr{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;margin-bottom:8px;font-weight:800;font-size:18px;color:#fff;background:linear-gradient(135deg,var(--a1),var(--a2))}
+.mc.langc{width:min(480px,100%)}
+.langc .ml{min-height:0;padding:28px 32px 30px}
+.langc .opts{gap:14px}
+.langc .opt{align-items:center;text-align:center;padding:20px 14px}
+.langbtn{height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:13px;color:var(--ink2);transition:border-color .2s,transform .25s var(--ease)}
+.langbtn:hover{border-color:#f0c8a2;transform:translateY(-2px)}
+@media(max-width:760px){.langbtn{height:34px;padding:0 10px;font-size:12px}}
 .opts.looks{grid-template-columns:repeat(2,minmax(0,210px));justify-content:center}
 .opt.look{align-items:stretch;padding:10px 10px 12px}
 .opt.look b{text-align:center;font-size:14px}
@@ -238,6 +255,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:44px;background
 #heroSheet .cvbox.on{opacity:1;transform:none}
 #heroSheet .cvbox.out{transform:translateX(-16px) scale(.985)}
 .warnb{display:flex;gap:12px;padding:14px 16px;border-radius:16px;background:#fff7ed;border:1px solid #fed7aa;margin-bottom:16px;color:#9a3412;font-size:13.5px}
+.warnb[hidden]{display:none}
 .warnb.shake{animation:shake .5s}
 .warnb b{display:block;margin-bottom:6px;color:#7c2d12}
 .warnb .chips{margin-top:6px}.warnb .cp{padding:4px 11px;font-size:12px;border-color:#fdba74;color:#9a3412;background:#fff}
@@ -332,7 +350,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:44px;background
   html,body{background:#fff!important;overflow:visible!important;margin:0!important;padding:0!important}
   body>*:not(#exportHost){display:none!important}
   #exportHost{position:static!important;opacity:1!important;width:210mm;height:297mm}
-  #exportHost .cv{transform:none!important;height:296.5mm;overflow:hidden;font-family:'Nunito',ui-rounded,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+  #exportHost .cv{transform:none!important;height:296.5mm;overflow:hidden;font-family:var(--font)}
 }
 </style>
 </head>
@@ -355,8 +373,27 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:44px;background
         </div>
       </div>
     </div>
-    <a class="btn pri lg" href="#create">Create cover page</a>
+    <a class="btn pri lg" href="#create" id="createCta">Create cover page</a>
   </div></main>
+</div>
+
+<!-- ============ LANGUAGE PICKER ============ -->
+<div class="modal" id="langModal" hidden>
+  <div class="mc langc" id="langMc" role="dialog" aria-modal="true" aria-labelledby="langTitle">
+    <div class="ml">
+      <div class="mh">
+        <div class="brand"><img src="site-logo.svg" alt=""><span>Practical Cover Page</span></div>
+        <button class="x" id="langClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="sh1">
+        <div><h2 id="langTitle" data-i18n="langPickTitle">Choose your language</h2><p data-i18n="langPickSub">Pick the language for your cover page. You can change it anytime.</p></div>
+      </div>
+      <div class="fgrid"><div class="fld full"><div class="opts">
+        <button type="button" class="opt" data-lang="en"><span class="langltr">Aa</span><b data-i18n="langEnTitle">English</b><span data-i18n="langEnSub">Build your cover page in English</span></button>
+        <button type="button" class="opt" data-lang="bn"><span class="langltr">অ</span><b data-i18n="langBnTitle">বাংলা</b><span data-i18n="langBnSub">বাংলায় আপনার কভার পেজ তৈরি করুন</span></button>
+      </div></div></div>
+    </div>
+  </div>
 </div>
 
 <!-- ============ POP-UP ============ -->
@@ -364,17 +401,18 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:44px;background
   <div class="mc" id="mc" role="dialog" aria-modal="true" aria-labelledby="mTitle">
     <div class="ml">
       <div class="mh">
-        <div class="brand"><img src="site-logo.svg" alt=""><span>Cover builder</span></div>
+        <div class="brand"><img src="site-logo.svg" alt=""><span data-i18n="builderBrand">Cover builder</span></div>
         <div class="r">
-          <span class="sv" id="sv"><i></i><span id="svt">Saved</span></span>
-          <button class="hold" id="hold" type="button" aria-label="Hold to preview"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Preview</button>
+          <span class="sv" id="sv"><i></i><span id="svt" data-i18n="saved">Saved</span></span>
+          <button class="langbtn" id="langToggle" type="button" aria-label="Switch language"></button>
+          <button class="hold" id="hold" type="button" aria-label="Hold to preview"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="preview">Preview</span></button>
           <button class="x" id="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         </div>
       </div>
       <div class="prog" id="prog" role="tablist" aria-label="Steps"></div>
       <div class="mbw"><div class="mb"><div id="panel"></div></div></div>
       <div class="mf">
-        <button class="btn" id="back" type="button">← Back</button>
+        <button class="btn" id="back" type="button">← <span data-i18n="back">Back</span></button>
         <span class="sp"></span>
                 <button class="btn pri" id="next" type="button">Continue</button>
       </div>
@@ -384,21 +422,22 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:44px;background
       <button class="x rx" id="rclose" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <div class="rdone">
         <div class="tick"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></div>
-        <h3>Your cover is ready</h3><p id="rname">A4 &middot; ready to print</p>
-        <div class="racts"><button class="btn" id="rprev" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Preview</button><button class="btn pri" id="rprint" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Print</button></div>
-        <div class="rlinks"><button class="link" id="redit" type="button">Edit details</button></div>
+        <h3 id="rtitle" data-i18n="readyTitle">Your cover is ready</h3><p id="rname">A4 &middot; ready to print</p>
+        <div class="racts"><button class="btn" id="rprev" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="preview">Preview</span></button><button class="btn pri" id="rprint" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg><span data-i18n="print">Print</span></button></div>
+        <div class="rlinks"><button class="link" id="redit" type="button" data-i18n="editDetails">Edit details</button></div>
       </div>
     </section>
   </div>
 </div>
 <div class="lb" id="lb" hidden>
   <div class="lbs" id="lbs"><div class="cvbox" id="lbBox"></div></div>
-  <div class="lbf"><button class="btn" id="lbclose" type="button">Close</button><button class="btn pri" id="lbprint" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Print</button></div>
+  <div class="lbf"><button class="btn" id="lbclose" type="button" data-i18n="close">Close</button><button class="btn pri" id="lbprint" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg><span data-i18n="print">Print</span></button></div>
 </div>
 
 <div id="exportHost" aria-hidden="true"></div>
 <div id="toast" role="status" aria-live="polite"></div>
-<datalist id="depts"><option value="Physics"><option value="Chemistry"><option value="Mathematics"><option value="Botany"><option value="Zoology"><option value="Statistics"><option value="Computer Science"><option value="Bangla"><option value="English"><option value="Economics"><option value="Accounting"><option value="Management"></datalist>
+<datalist id="depts-en"><option value="Physics"><option value="Chemistry"><option value="Mathematics"><option value="Botany"><option value="Zoology"><option value="Statistics"><option value="Computer Science"><option value="Bangla"><option value="English"><option value="Economics"><option value="Accounting"><option value="Management"></datalist>
+<datalist id="depts-bn"><option value="পদার্থবিজ্ঞান"><option value="রসায়ন"><option value="গণিত"><option value="উদ্ভিদবিজ্ঞান"><option value="প্রাণীবিজ্ঞান"><option value="পরিসংখ্যান"><option value="কম্পিউটার সায়েন্স"><option value="বাংলা"><option value="ইংরেজি"><option value="অর্থনীতি"><option value="হিসাববিজ্ঞান"><option value="ব্যবস্থাপনা"></datalist>
 
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -406,44 +445,146 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CW=793.7,CH=1122.5; // 210mm x 297mm in px
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+/* ================= I18N ================= */
+let LANG='en';
+const I18N={
+ builderBrand:{en:'Cover builder',bn:'কভার তৈরি করুন'},
+ preview:{en:'Preview',bn:'প্রিভিউ'},
+ print:{en:'Print',bn:'প্রিন্ট করুন'},
+ close:{en:'Close',bn:'বন্ধ করুন'},
+ saved:{en:'Saved',bn:'সংরক্ষিত'},
+ saving:{en:'Saving…',bn:'সংরক্ষণ হচ্ছে…'},
+ notSaved:{en:'Not saved',bn:'সংরক্ষণ হয়নি'},
+ back:{en:'Back',bn:'পেছনে'},
+ continueBtn:{en:'Continue',bn:'পরবর্তী'},
+ createCover:{en:'Create cover',bn:'কভার তৈরি করুন'},
+ createAnyway:{en:'Create anyway',bn:'তবুও তৈরি করুন'},
+ readyTitle:{en:'Your cover is ready',bn:'আপনার কভার প্রস্তুত'},
+ readySub:{en:'A4 · ready to print',bn:'A4 · প্রিন্টের জন্য প্রস্তুত'},
+ editDetails:{en:'Edit details',bn:'তথ্য সম্পাদনা করুন'},
+ toastEmpty:{en:'Some details are empty. Tap again to continue anyway.',bn:'কিছু তথ্য খালি আছে। চালিয়ে যেতে আবার ট্যাপ করুন।'},
+ stepType_t:{en:'What are you making?',bn:'আপনি কী তৈরি করছেন?'},
+ stepType_s:{en:'Choose the kind of cover first.',bn:'প্রথমে কভারের ধরন বেছে নিন।'},
+ optNotebook_t:{en:'Practical cover',bn:'ব্যবহারিক কভার'},
+ optNotebook_s:{en:'Front cover for the whole practical notebook',bn:'পুরো ব্যবহারিক খাতার প্রচ্ছদ'},
+ optExperiment_t:{en:'Experiment cover',bn:'পরীক্ষার কভার'},
+ optExperiment_s:{en:'Report cover, one for each experiment',bn:'প্রতিটি পরীক্ষার জন্য আলাদা রিপোর্ট কভার'},
+ stepLook_t:{en:'Pick a style',bn:'স্টাইল বেছে নিন'},
+ stepLook_s:{en:'Tap the cover you like best.',bn:'আপনার পছন্দের কভারে ট্যাপ করুন।'},
+ tplClassic:{en:'Classic',bn:'ক্লাসিক'},
+ tplMinimal:{en:'Minimal',bn:'মিনিমাল'},
+ stepYou_t:{en:'About you',bn:'আপনার সম্পর্কে'},
+ stepYou_s:{en:'Your name and the year you are in.',bn:'আপনার নাম এবং শ্রেণি/বর্ষ।'},
+ lbl_fullName:{en:'Full name',bn:'পূর্ণ নাম'},
+ ph_fullName:{en:'Your full name',bn:'আপনার পূর্ণ নাম'},
+ stepIds_t:{en:'Your numbers',bn:'আপনার নম্বরসমূহ'},
+ stepIds_s:{en:'Exam, roll and registration details.',bn:'পরীক্ষা, রোল ও রেজিস্ট্রেশন নম্বর।'},
+ stepCourse_t:{en:'Course details',bn:'কোর্সের তথ্য'},
+ stepCourse_s:{en:'Which subject is this notebook for?',bn:'এই খাতাটি কোন বিষয়ের জন্য?'},
+ stepExp_t:{en:'Experiment details',bn:'পরীক্ষার তথ্য'},
+ stepExp_s:{en:'Which experiment is this report for?',bn:'এই রিপোর্টটি কোন পরীক্ষার জন্য?'},
+ stepStyle_t:{en:'Cover title',bn:'কভারের শিরোনাম'},
+ stepStyle_s:{en:'What should the cover say?',bn:'কভারে কী লেখা থাকবে?'},
+ stepReview_t:{en:'Review & print',bn:'পর্যালোচনা ও প্রিন্ট'},
+ stepReview_s:{en:'One last look, then it is yours.',bn:'শেষবার দেখে নিন, তারপর এটি আপনার।'},
+ lbl_department:{en:'Department',bn:'বিভাগ'},
+ ph_department:{en:'e.g. Physics',bn:'যেমন: পদার্থবিজ্ঞান'},
+ lbl_courseTitle:{en:'Course title',bn:'কোর্সের নাম'},
+ ph_courseTitle:{en:'e.g. Electricity & Magnetism',bn:'যেমন: তড়িৎ ও চুম্বকত্ব'},
+ lbl_courseCode:{en:'Course code',bn:'কোর্স কোড'},
+ ph_courseCode:{en:'e.g. 212808',bn:'যেমন: 212808'},
+ lbl_session:{en:'Session',bn:'সেশন'},
+ ph_session:{en:'e.g. 2023-24',bn:'যেমন: 2023-24'},
+ lbl_academicYear:{en:'Academic year',bn:'শিক্ষাবর্ষ'},
+ lbl_class:{en:'Class',bn:'শ্রেণি'},
+ ph_academicYear:{en:'e.g. Hons. 1st year',bn:'যেমন: অনার্স ১ম বর্ষ'},
+ lbl_examCode:{en:'Examination code',bn:'পরীক্ষার কোড'},
+ ph_examCode:{en:'e.g. 2201',bn:'যেমন: 2201'},
+ lbl_roll:{en:'Roll no.',bn:'রোল নং'},
+ ph_roll:{en:'e.g. 50',bn:'যেমন: 50'},
+ lbl_regNo:{en:'Registration no.',bn:'রেজিস্ট্রেশন নং'},
+ ph_regNo:{en:'e.g. 20230001',bn:'যেমন: 20230001'},
+ lbl_expNo:{en:'Experiment no.',bn:'পরীক্ষা নং'},
+ ph_expNo:{en:'e.g. 05',bn:'যেমন: 05'},
+ lbl_pracYear:{en:'Practical year',bn:'ব্যবহারিক বর্ষ'},
+ ph_pracYear:{en:'e.g. 2026',bn:'যেমন: 2026'},
+ lbl_expDate:{en:'Date of experiment',bn:'পরীক্ষার তারিখ'},
+ lbl_subDate:{en:'Date of submission',bn:'জমাদানের তারিখ'},
+ ph_date:{en:'dd-mm-yyyy',bn:'দিন-মাস-বছর'},
+ lbl_expName:{en:'Experiment name',bn:'পরীক্ষার নাম'},
+ ph_expName:{en:'e.g. Determination of g using a simple pendulum',bn:'যেমন: সরল দোলকের সাহায্যে g নির্ণয়'},
+ lbl_name:{en:'Name',bn:'নাম'},
+ lbl_coverTitle:{en:'Cover title',bn:'কভারের শিরোনাম'},
+ lbl_studentName:{en:'Student Name',bn:'শিক্ষার্থীর নাম'},
+ defaultTitle:{en:'Practical Notebook',bn:'ব্যবহারিক খাতা'},
+ deptPrefix:{en:'Department of ',bn:'বিভাগ: '},
+ submittedBy:{en:'Submitted by',bn:'উপস্থাপনায়'},
+ labReport:{en:'LABORATORY REPORT',bn:'গবেষণাগার প্রতিবেদন'},
+ labReportBr:{en:'Laboratory<br>Report',bn:'গবেষণাগার<br>প্রতিবেদন'},
+ practicalExam:{en:'Practical Examination',bn:'ব্যবহারিক পরীক্ষা'},
+ practicalWord:{en:'Practical',bn:'ব্যবহারিক'},
+ collegeName:{en:'GOVT. SAADAT COLLEGE',bn:"সরকারি সা'দত কলেজ"},
+ collegeLoc:{en:'Karatia, Tangail',bn:'করটিয়া, টাঙ্গাইল'},
+ missingBody:{en:'They will show as blank lines. Tap one to fill it in.',bn:'এগুলো ফাঁকা লাইন হিসেবে দেখা যাবে। পূরণ করতে একটিতে ট্যাপ করুন।'},
+ okMessage:{en:'Everything is filled in. Your cover is ready.',bn:'সব তথ্য পূরণ করা হয়েছে। আপনার কভার প্রস্তুত।'},
+ notFilled:{en:'Not filled',bn:'পূরণ করা হয়নি'},
+ bnNoticeTitle:{en:"Looks like you're typing in Bangla",bn:''},
+ bnNoticeBody:{en:'You can switch the builder to বাংলা, or keep typing this in English.',bn:''},
+ bnSwitchBtn:{en:'Switch to বাংলা',bn:''},
+ bnContinueBtn:{en:'Continue in English',bn:''},
+ langPickTitle:{en:'Choose your language',bn:'ভাষা নির্বাচন করুন'},
+ langPickSub:{en:'Pick the language for your cover page. You can change it anytime.',bn:'আপনার কভার পেজের জন্য ভাষা বেছে নিন। পরে যেকোনো সময় পরিবর্তন করতে পারবেন।'},
+ langEnTitle:{en:'English',bn:'English'},
+ langEnSub:{en:'Build your cover page in English',bn:'ইংরেজিতে আপনার কভার পেজ তৈরি করুন'},
+ langBnTitle:{en:'বাংলা',bn:'বাংলা'},
+ langBnSub:{en:'Build your cover page in Bangla',bn:'বাংলায় আপনার কভার পেজ তৈরি করুন'}
+};
+const t=k=>(I18N[k]&&I18N[k][LANG]!=null&&I18N[k][LANG]!=='')?I18N[k][LANG]:(I18N[k]?I18N[k].en:k);
+function missingTitle(n){return LANG==='bn'?`${n}টি তথ্য এখনো খালি আছে`:`${n} detail${n>1?'s are':' is'} still empty`}
+
 /* ================= COVER ================= */
 const R1=(l,k)=>`<div class="r"><span class="l">${l}</span><span class="c">:</span><span class="v" data-f="${k}"></span></div>`;
 const R3=(l,k)=>`<div class="dr"><dt>${l}</dt><dd data-f="${k}"></dd></div>`;
 const LG='<img class="logo" src="logo.png" alt="Institution logo">';
 const WM='<img class="wm" src="logo.png" alt="">';
-const CLS_HEAD=o=>`<div class="hd">${LG}<div class="col">GOVT. SAADAT COLLEGE</div><div class="loc">Karatia, Tangail</div>${o?'<div class="orn"><i></i><b></b><i></i></div>':''}</div>`;
-const MIN_TOP=`<div class="top"><img src="logo.png" alt="Institution logo"><div><div class="col">GOVT. SAADAT COLLEGE</div><div class="loc">Karatia, Tangail</div></div></div>`;
-const COVERS={
- 'classic-notebook':`${WM}<div class="f1"></div><div class="f2"></div><div class="in">
+const CLS_HEAD=o=>`<div class="hd">${LG}<div class="col">${t('collegeName')}</div><div class="loc">${t('collegeLoc')}</div>${o?'<div class="orn"><i></i><b></b><i></i></div>':''}</div>`;
+const MIN_TOP=()=>`<div class="top"><img src="logo.png" alt="Institution logo"><div><div class="col">${t('collegeName')}</div><div class="loc">${t('collegeLoc')}</div></div></div>`;
+function buildCover(tpl,kind){
+ const dp=t('deptPrefix');
+ if(tpl==='classic'&&kind==='notebook')
+  return `${WM}<div class="f1"></div><div class="f2"></div><div class="in">
   ${CLS_HEAD(1)}
-  <div class="mid"><div class="tb"><div class="ell">Department of <span data-f="department"></span></div><div class="ttl" data-f="title"></div></div>
-   <div class="cr"><div class="rows">${R1('Course Title','course-title')}${R1('Course Code','course-code')}${R1('Session','session')}</div></div></div>
-  <div class="sb"><div class="sub">Submitted by</div><div class="rows">${R1('Name','name')}${R1('Academic Year','academic-year')}${R1('Examination Code','exam-code')}${R1('Roll No.','roll')}${R1('Registration No.','reg-no')}</div></div></div>`,
- 'classic-experiment':`${WM}<div class="f1"></div><div class="f2"></div><div class="in">
+  <div class="mid"><div class="tb"><div class="ell">${dp}<span data-f="department"></span></div><div class="ttl" data-f="title"></div></div>
+   <div class="cr"><div class="rows">${R1(t('lbl_courseTitle'),'course-title')}${R1(t('lbl_courseCode'),'course-code')}${R1(t('lbl_session'),'session')}</div></div></div>
+  <div class="sb"><div class="sub">${t('submittedBy')}</div><div class="rows">${R1(t('lbl_name'),'name')}${R1(t('lbl_academicYear'),'academic-year')}${R1(t('lbl_examCode'),'exam-code')}${R1(t('lbl_roll'),'roll')}${R1(t('lbl_regNo'),'reg-no')}</div></div></div>`;
+ if(tpl==='classic'&&kind==='experiment')
+  return `${WM}<div class="f1"></div><div class="f2"></div><div class="in">
   ${CLS_HEAD(1)}
-  <div class="mid"><div class="tb"><div class="ell">Department of <span data-f="department"></span></div><div class="lab">LABORATORY REPORT</div>
-   <div class="prac">Practical Examination &ndash; <span class="yr" data-f="prac-year" data-boxes="4"></span></div></div>
-   <div class="cr"><div class="rows">${R1('Experiment No.','exp-no')}${R1('Date of Experiment','exp-date')}${R1('Date of Submission','sub-date')}</div>
-   <div class="exn"><span class="l">Experiment Name</span><span class="c">:</span><span class="v" data-f="exp-name"></span></div></div></div>
-  <div class="sb"><div class="sub">Submitted by</div><div class="rows">${R1('Student Name','name')}${R1('Class','academic-year')}${R1('Roll No.','roll')}${R1('Examination Code','exam-code')}${R1('Registration No.','reg-no')}${R1('Session','session')}</div></div></div>`,
- 'minimal-notebook':`${WM}<div class="fr"></div><div class="strip"></div><div class="in">${MIN_TOP}
-  <div class="dept">Department of <span data-f="department"></span></div><div class="ttl" data-f="title"></div>
-  <dl>${R3('Course Title','course-title')}${R3('Course Code','course-code')}${R3('Session','session')}</dl>
-  <div class="bot"><h4>Submitted by</h4><dl>${R3('Name','name')}${R3('Academic Year','academic-year')}${R3('Examination Code','exam-code')}${R3('Roll No.','roll')}${R3('Registration No.','reg-no')}</dl></div></div>`,
- 'minimal-experiment':`${WM}<div class="fr"></div><div class="strip"></div><div class="in">${MIN_TOP}
-  <div class="dept">Department of <span data-f="department"></span> &middot; Practical <span data-f="prac-year"></span></div><div class="ttl">Laboratory<br>Report</div>
-  <div class="en"><div class="no"><small>Experiment no.</small><span data-f="exp-no"></span></div></div>
-  <div class="nm"><small>Experiment name</small><span data-f="exp-name"></span></div>
-  <dl>${R3('Date of Experiment','exp-date')}${R3('Date of Submission','sub-date')}</dl>
-  <div class="bot"><h4>Submitted by</h4><dl>${R3('Student Name','name')}${R3('Class','academic-year')}${R3('Roll No.','roll')}${R3('Examination Code','exam-code')}${R3('Registration No.','reg-no')}${R3('Session','session')}</dl></div></div>`
-};
-const DEFTITLE='Practical Notebook';
+  <div class="mid"><div class="tb"><div class="ell">${dp}<span data-f="department"></span></div><div class="lab">${t('labReport')}</div>
+   <div class="prac">${t('practicalExam')} &ndash; <span class="yr" data-f="prac-year" data-boxes="4"></span></div></div>
+   <div class="cr"><div class="rows">${R1(t('lbl_expNo'),'exp-no')}${R1(t('lbl_expDate'),'exp-date')}${R1(t('lbl_subDate'),'sub-date')}</div>
+   <div class="exn"><span class="l">${t('lbl_expName')}</span><span class="c">:</span><span class="v" data-f="exp-name"></span></div></div></div>
+  <div class="sb"><div class="sub">${t('submittedBy')}</div><div class="rows">${R1(t('lbl_studentName'),'name')}${R1(t('lbl_class'),'academic-year')}${R1(t('lbl_roll'),'roll')}${R1(t('lbl_examCode'),'exam-code')}${R1(t('lbl_regNo'),'reg-no')}${R1(t('lbl_session'),'session')}</div></div></div>`;
+ if(tpl==='minimal'&&kind==='notebook')
+  return `${WM}<div class="fr"></div><div class="strip"></div><div class="in">${MIN_TOP()}
+  <div class="dept">${dp}<span data-f="department"></span></div><div class="ttl" data-f="title"></div>
+  <dl>${R3(t('lbl_courseTitle'),'course-title')}${R3(t('lbl_courseCode'),'course-code')}${R3(t('lbl_session'),'session')}</dl>
+  <div class="bot"><h4>${t('submittedBy')}</h4><dl>${R3(t('lbl_name'),'name')}${R3(t('lbl_academicYear'),'academic-year')}${R3(t('lbl_examCode'),'exam-code')}${R3(t('lbl_roll'),'roll')}${R3(t('lbl_regNo'),'reg-no')}</dl></div></div>`;
+ // minimal-experiment
+ return `${WM}<div class="fr"></div><div class="strip"></div><div class="in">${MIN_TOP()}
+  <div class="dept">${dp}<span data-f="department"></span> &middot; ${t('practicalWord')} <span data-f="prac-year"></span></div><div class="ttl">${t('labReportBr')}</div>
+  <div class="en"><div class="no"><small>${t('lbl_expNo')}</small><span data-f="exp-no"></span></div></div>
+  <div class="nm"><small>${t('lbl_expName')}</small><span data-f="exp-name"></span></div>
+  <dl>${R3(t('lbl_expDate'),'exp-date')}${R3(t('lbl_subDate'),'sub-date')}</dl>
+  <div class="bot"><h4>${t('submittedBy')}</h4><dl>${R3(t('lbl_studentName'),'name')}${R3(t('lbl_class'),'academic-year')}${R3(t('lbl_roll'),'roll')}${R3(t('lbl_examCode'),'exam-code')}${R3(t('lbl_regNo'),'reg-no')}${R3(t('lbl_session'),'session')}</dl></div></div>`;
+}
+const DEFTITLE=()=>t('defaultTitle');
 const insts=[];
 let LOGO_URL='';
 function renderCover(inst,kind,tpl){
-  const el=inst.el;inst.sig=kind+tpl;
-  el.className='cv t-'+tpl+(kind==='experiment'?' k-exp':' k-nb')+(inst.anim?' anim':'');
-  const html=COVERS[tpl+'-'+kind];
+  const el=inst.el;inst.sig=kind+tpl+LANG;
+  el.className='cv t-'+tpl+(kind==='experiment'?' k-exp':' k-nb')+(inst.anim?' anim':'')+(LANG==='bn'?' lang-bn':'');
+  const html=buildCover(tpl,kind);
   el.innerHTML=html;
   $$('img',el).forEach(i=>{i.addEventListener('error',()=>{i.style.visibility='hidden'});if(inst.print&&LOGO_URL)i.src=LOGO_URL});
 }
@@ -453,13 +594,16 @@ function mountCover(host,{anim=false,fixed=false,print=false}={}){
   renderCover(inst,'notebook','classic');
   return inst;
 }
+const BN=/[\u0980-\u09FF]/;
+function glen(t){try{return [...new Intl.Segmenter('bn',{granularity:'grapheme'}).segment(t)].length}catch(e){return t.length}}
 function paint(inst,d){
   const kind=inst.fixed?'notebook':(d.kind||'notebook'),tpl=inst.fixed?'classic':(d.tpl||'classic');
-  if(inst.sig!==kind+tpl)renderCover(inst,kind,tpl);
+  if(inst.sig!==kind+tpl+LANG)renderCover(inst,kind,tpl);
   $$('[data-f]',inst.el).forEach(n=>{
     const k=n.dataset.f,v=(d[k]||'').trim();
+    n.classList.toggle('bn',BN.test(v));
     if(n.dataset.boxes){const m=+n.dataset.boxes;n.innerHTML=Array.from({length:m},(_,i)=>`<span>${esc(v[i]||'')}</span>`).join('');return}
-    if(k==='title'){const t=v||DEFTITLE;n.textContent=t;n.classList.toggle('long',t.length>20);return}
+    if(k==='title'){const ttl=v||DEFTITLE();n.textContent=ttl;n.classList.toggle('bn',BN.test(ttl));n.classList.toggle('long',glen(ttl)>20);return}
     n.textContent=v;
   });
 }
@@ -473,34 +617,37 @@ function autoFit(box){new ResizeObserver(()=>fit(box)).observe(box.parentElement
 /* ================= STATE ================= */
 const KEY='coverpage.v3',OLD='practicalCovers.v2';
 const FIELDS=['department','course-title','course-code','session','name','academic-year','exam-code','roll','reg-no','exp-no','exp-date','sub-date','exp-name','prac-year'];
-const DEF=()=>({...Object.fromEntries(FIELDS.map(f=>[f,''])),title:DEFTITLE,kind:'notebook',tpl:'classic'});
+const DEF=()=>({...Object.fromEntries(FIELDS.map(f=>[f,''])),title:'',kind:'notebook',tpl:'classic'});
 let S={draft:DEF()},saveT;
 try{
   const v=JSON.parse(localStorage.getItem(KEY));
-  if(v&&v.draft){S.draft=Object.assign(DEF(),v.draft);S.created=!!v.created;if(v.draft['class-roll']&&!v.draft.roll)S.draft.roll=v.draft['class-roll'];delete S.draft['class-roll']}
+  if(v&&v.draft){S.draft=Object.assign(DEF(),v.draft);S.created=!!v.created;if(v.lang==='en'||v.lang==='bn')S.lang=v.lang;if(v.draft['class-roll']&&!v.draft.roll)S.draft.roll=v.draft['class-roll'];delete S.draft['class-roll']}
   else{ // migrate: keep personal data, drop the old pre-filled values
     const o=JSON.parse(localStorage.getItem(OLD)),d=o&&o.draft;
     if(d){FIELDS.forEach(f=>{if(d[f])S.draft[f]=d[f]});if(d['class-roll'])S.draft.roll=d['class-roll'];
       if(S.draft.department==='Mathematics')S.draft.department='';
       if(S.draft.session==='2023-24')S.draft.session='';
       if(S.draft['academic-year']==='Hons. 1st year')S.draft['academic-year']='';
-      if(d.title&&d.title!==DEFTITLE)S.draft.title=d.title}
+      if(d.title&&d.title!=='Practical Notebook')S.draft.title=d.title}
   }
 }catch(e){}
+if(S.lang==='en'||S.lang==='bn')LANG=S.lang;
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2800)}
-function saving(){const s=$('#sv');$('#svt').textContent='Saving…';s.classList.add('busy');clearTimeout(saveT);saveT=setTimeout(()=>{if(persist()){$('#svt').textContent='Saved';s.classList.remove('busy')}else{$('#svt').textContent='Not saved'}},400)}
+function saving(){const s=$('#sv');$('#svt').textContent=t('saving');s.classList.add('busy');clearTimeout(saveT);saveT=setTimeout(()=>{if(persist()){$('#svt').textContent=t('saved');s.classList.remove('busy')}else{$('#svt').textContent=t('notSaved')}},400)}
 
 /* ================= COVER INSTANCES ================= */
 const prev=mountCover($('#pvBox'),{anim:true});
 const exp=mountCover($('#exportHost'),{print:true});
-const SAMPLE={title:DEFTITLE,department:'Physics','course-title':'Electricity & Magnetism','course-code':'212808',session:'2023-24',name:'Your Name','academic-year':'Hons. 3rd year','exam-code':'2201',roll:'50','reg-no':'20230001','exp-no':'05','exp-date':'09-09-2026','sub-date':'20-11-2026','exp-name':'Determination of g using a simple pendulum','prac-year':'2026'};
+const SAMPLE_EN={title:'Practical Notebook',department:'Physics','course-title':'Electricity & Magnetism','course-code':'212808',session:'2023-24',name:'Your Name','academic-year':'Hons. 3rd year','exam-code':'2201',roll:'50','reg-no':'20230001','exp-no':'05','exp-date':'09-09-2026','sub-date':'20-11-2026','exp-name':'Determination of g using a simple pendulum','prac-year':'2026'};
+const SAMPLE_BN={title:'ব্যবহারিক খাতা',department:'পদার্থবিজ্ঞান','course-title':'তড়িৎ ও চুম্বকত্ব','course-code':'212808',session:'2023-24',name:'আপনার নাম','academic-year':'অনার্স ৩য় বর্ষ','exam-code':'2201',roll:'50','reg-no':'20230001','exp-no':'05','exp-date':'09-09-2026','sub-date':'20-11-2026','exp-name':'সরল দোলকের সাহায্যে g নির্ণয়','prac-year':'2026'};
+const SAMPLE=()=>LANG==='bn'?SAMPLE_BN:SAMPLE_EN;
 const pvBox=$('#pvBox');
 new ResizeObserver(()=>fit(pvBox)).observe($('#pvs'));
 /* landing: slideshow of all four covers */
 const heroBoxes=[['classic','notebook'],['minimal','notebook'],['classic','experiment'],['minimal','experiment']].map(([tpl,kind])=>{
   const box=document.createElement('div');box.className='cvbox';box.dataset.fill=1;$('#heroSheet').appendChild(box);
-  paint(mountCover(box,{anim:true}),{...SAMPLE,kind,tpl});autoFit(box);return box});
+  paint(mountCover(box,{anim:true}),{...SAMPLE(),kind,tpl});autoFit(box);return box});
 (function(){let i=0;heroBoxes[0].classList.add('on');if(RM)return;
   setInterval(()=>{if(document.hidden)return;const a=heroBoxes[i];i=(i+1)%heroBoxes.length;const b=heroBoxes[i];
     a.classList.remove('on');a.classList.add('out');b.classList.remove('out');b.classList.add('on');setTimeout(()=>a.classList.remove('out'),1300)},3600)})();
@@ -520,55 +667,58 @@ const ICON={
 };
 ICON.layout='<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M9 9h12"/></svg>';
 ICON.flask='<svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7.5 15h9"/></svg>';
-const TYPE_STEP={id:'type',t:'What are you making?',s:'Choose the kind of cover first.',ic:'layout',custom:'type'};
-const LOOK_STEP={id:'look',t:'Pick a style',s:'Tap the cover you like best.',ic:'brush',custom:'look'};
-const F_YOU=(label)=>({id:'you',t:'About you',s:'Your name and the year you are in.',ic:'user',fields:[
-   {k:'name',l:'Full name',ph:'Your full name',full:1},
-   {k:'academic-year',l:label,ph:'e.g. Hons. 1st year',full:1}]});
-const F_IDS={id:'ids',t:'Your numbers',s:'Exam, roll and registration details.',ic:'hash',fields:[
-   {k:'exam-code',l:'Examination code',ph:'e.g. 2201',mode:'numeric'},
-   {k:'roll',l:'Roll no.',ph:'e.g. 50',mode:'numeric'},
-   {k:'reg-no',l:'Registration no.',ph:'e.g. 20230001',mode:'numeric',full:1}]};
-const REVIEW_STEP={id:'done',t:'Review & print',s:'One last look, then it is yours.',ic:'check',custom:'review'};
-const stepsFor=kind=>kind==='experiment'?[TYPE_STEP,LOOK_STEP,
- {id:'exp',t:'Experiment details',s:'Which experiment is this report for?',ic:'flask',fields:[
-   {k:'department',l:'Department',ph:'e.g. Physics',full:1,list:'depts'},
-   {k:'exp-no',l:'Experiment no.',ph:'e.g. 05'},
-   {k:'prac-year',l:'Practical year',ph:'e.g. 2026',mode:'numeric',max:4},
-   {k:'exp-date',l:'Date of experiment',ph:'dd-mm-yyyy'},
-   {k:'sub-date',l:'Date of submission',ph:'dd-mm-yyyy'},
-   {k:'session',l:'Session',ph:'e.g. 2023-24',full:1},
-   {k:'exp-name',l:'Experiment name',ph:'e.g. Determination of g using a simple pendulum',full:1,max:110}]},
- F_YOU('Class'),F_IDS,REVIEW_STEP]
-:[TYPE_STEP,LOOK_STEP,
- {id:'course',t:'Course details',s:'Which subject is this notebook for?',ic:'book',fields:[
-   {k:'department',l:'Department',ph:'e.g. Physics',full:1,list:'depts'},
-   {k:'course-title',l:'Course title',ph:'e.g. Electricity & Magnetism',full:1},
-   {k:'course-code',l:'Course code',ph:'e.g. 212808',mode:'numeric'},
-   {k:'session',l:'Session',ph:'e.g. 2023-24'}]},
- F_YOU('Academic year'),F_IDS,
- {id:'style',t:'Cover title',s:'What should the cover say?',ic:'brush',custom:'style'},
- REVIEW_STEP];
+const TYPE_STEP=()=>({id:'type',t:t('stepType_t'),s:t('stepType_s'),ic:'layout',custom:'type'});
+const LOOK_STEP=()=>({id:'look',t:t('stepLook_t'),s:t('stepLook_s'),ic:'brush',custom:'look'});
+const F_YOU=(labelKey)=>({id:'you',t:t('stepYou_t'),s:t('stepYou_s'),ic:'user',fields:[
+   {k:'name',l:t('lbl_fullName'),ph:t('ph_fullName'),full:1},
+   {k:'academic-year',l:t(labelKey),ph:t('ph_academicYear'),full:1}]});
+const F_IDS=()=>({id:'ids',t:t('stepIds_t'),s:t('stepIds_s'),ic:'hash',fields:[
+   {k:'exam-code',l:t('lbl_examCode'),ph:t('ph_examCode'),mode:'numeric'},
+   {k:'roll',l:t('lbl_roll'),ph:t('ph_roll'),mode:'numeric'},
+   {k:'reg-no',l:t('lbl_regNo'),ph:t('ph_regNo'),mode:'numeric',full:1}]});
+const REVIEW_STEP=()=>({id:'done',t:t('stepReview_t'),s:t('stepReview_s'),ic:'check',custom:'review'});
+const stepsFor=kind=>kind==='experiment'?[TYPE_STEP(),LOOK_STEP(),
+ {id:'exp',t:t('stepExp_t'),s:t('stepExp_s'),ic:'flask',fields:[
+   {k:'department',l:t('lbl_department'),ph:t('ph_department'),full:1,list:'depts'},
+   {k:'exp-no',l:t('lbl_expNo'),ph:t('ph_expNo')},
+   {k:'prac-year',l:t('lbl_pracYear'),ph:t('ph_pracYear'),mode:'numeric',max:4},
+   {k:'exp-date',l:t('lbl_expDate'),ph:t('ph_date')},
+   {k:'sub-date',l:t('lbl_subDate'),ph:t('ph_date')},
+   {k:'session',l:t('lbl_session'),ph:t('ph_session'),full:1},
+   {k:'exp-name',l:t('lbl_expName'),ph:t('ph_expName'),full:1,max:110}]},
+ F_YOU('lbl_class'),F_IDS(),REVIEW_STEP()]
+:[TYPE_STEP(),LOOK_STEP(),
+ {id:'course',t:t('stepCourse_t'),s:t('stepCourse_s'),ic:'book',fields:[
+   {k:'department',l:t('lbl_department'),ph:t('ph_department'),full:1,list:'depts'},
+   {k:'course-title',l:t('lbl_courseTitle'),ph:t('ph_courseTitle'),full:1},
+   {k:'course-code',l:t('lbl_courseCode'),ph:t('ph_courseCode'),mode:'numeric'},
+   {k:'session',l:t('lbl_session'),ph:t('ph_session')}]},
+ F_YOU('lbl_academicYear'),F_IDS(),
+ {id:'style',t:t('stepStyle_t'),s:t('stepStyle_s'),ic:'brush',custom:'style'},
+ REVIEW_STEP()];
 let STEPS=stepsFor(S.draft.kind),LAST=STEPS.length-1;
 const req=()=>S.draft.kind==='experiment'
-  ?[['name','Name'],['exp-no','Experiment no.'],['exp-name','Experiment name'],['exam-code','Examination code'],['roll','Roll no.'],['reg-no','Registration no.']]
-  :[['name','Name'],['course-title','Course title'],['course-code','Course code'],['exam-code','Examination code'],['roll','Roll no.'],['reg-no','Registration no.']];
+  ?[['name',t('lbl_name')],['exp-no',t('lbl_expNo')],['exp-name',t('lbl_expName')],['exam-code',t('lbl_examCode')],['roll',t('lbl_roll')],['reg-no',t('lbl_regNo')]]
+  :[['name',t('lbl_name')],['course-title',t('lbl_courseTitle')],['course-code',t('lbl_courseCode')],['exam-code',t('lbl_examCode')],['roll',t('lbl_roll')],['reg-no',t('lbl_regNo')]];
 const summary=()=>S.draft.kind==='experiment'
-  ?[['department','Department'],['exp-no','Experiment no.'],['exp-name','Experiment name'],['exp-date','Experiment date'],['sub-date','Submission date'],['prac-year','Practical year'],['session','Session'],['name','Name'],['academic-year','Class'],['exam-code','Exam code'],['roll','Roll no.'],['reg-no','Registration no.']]
-  :[['department','Department'],['course-title','Course title'],['course-code','Course code'],['session','Session'],['name','Name'],['academic-year','Academic year'],['exam-code','Exam code'],['roll','Roll no.'],['reg-no','Registration no.']];
+  ?[['department',t('lbl_department')],['exp-no',t('lbl_expNo')],['exp-name',t('lbl_expName')],['exp-date',t('lbl_expDate')],['sub-date',t('lbl_subDate')],['prac-year',t('lbl_pracYear')],['session',t('lbl_session')],['name',t('lbl_name')],['academic-year',t('lbl_class')],['exam-code',t('lbl_examCode')],['roll',t('lbl_roll')],['reg-no',t('lbl_regNo')]]
+  :[['department',t('lbl_department')],['course-title',t('lbl_courseTitle')],['course-code',t('lbl_courseCode')],['session',t('lbl_session')],['name',t('lbl_name')],['academic-year',t('lbl_academicYear')],['exam-code',t('lbl_examCode')],['roll',t('lbl_roll')],['reg-no',t('lbl_regNo')]];
 const stepOf=k=>{const i=STEPS.findIndex(s=>s.fields&&s.fields.some(f=>f.k===k));return i<0?0:i};
 const missing=()=>req().filter(r=>!(S.draft[r[0]]||'').trim());
 let cur=0,busy=false,ack=false;
 
-const fieldHTML=(f,i)=>`<div class="fld${f.full?' full':''}" style="--i:${i}"><label for="f-${f.k}">${f.l}</label><input class="inp" id="f-${f.k}" data-k="${f.k}" type="text" placeholder="${esc(f.ph||'')}" autocomplete="off" maxlength="${f.max||70}"${f.mode?` inputmode="${f.mode}"`:''}${f.list?` list="${f.list}"`:''}></div>`;
+const fieldHTML=(f,i)=>`<div class="fld${f.full?' full':''}" style="--i:${i}"><label for="f-${f.k}">${f.l}</label><input class="inp" id="f-${f.k}" data-k="${f.k}" type="text" placeholder="${esc(f.ph||'')}" autocomplete="off" maxlength="${f.max||70}"${f.mode?` inputmode="${f.mode}"`:''}${f.list?` list="depts-${LANG}"`:''}></div>`;
 function styleHTML(){
-  return `<div class="fld full" style="--i:0"><label for="f-title">Cover title</label><input class="inp" id="f-title" data-k="title" type="text" maxlength="40" placeholder="Practical Notebook" autocomplete="off"></div>`;
+  return `<div class="fld full" style="--i:0"><label for="f-title">${t('lbl_coverTitle')}</label><input class="inp" id="f-title" data-k="title" type="text" maxlength="40" placeholder="${esc(DEFTITLE())}" autocomplete="off"></div>`;
+}
+function bnNoticeHTML(){
+  return `<div class="warnb" id="bnNotice" hidden><div><b>${t('bnNoticeTitle')}</b>${t('bnNoticeBody')}<div class="chips"><button type="button" class="cp" id="bnSwitch">${t('bnSwitchBtn')}</button><button type="button" class="cp" id="bnContinue">${t('bnContinueBtn')}</button></div></div></div>`;
 }
 function reviewHTML(){
   const m=missing();
-  const top=m.length?`<div class="warnb" id="warn"><div><b>${m.length} detail${m.length>1?'s are':' is'} still empty</b>They will show as blank lines. Tap one to fill it in.<div class="chips">${m.map(r=>`<button type="button" class="cp" data-go="${stepOf(r[0])}" data-fk="${r[0]}">${r[1]}</button>`).join('')}</div></div></div>`
-    :`<div class="okb">${ICON.check}Everything is filled in. Your cover is ready.</div>`;
-  return top+`<div class="sumg">${summary().map(([k,l],i)=>{const v=(S.draft[k]||'').trim();return `<button type="button" class="${v?'':'miss'}" data-go="${stepOf(k)}" data-fk="${k}" style="--i:${i}"><small>${l}</small><span>${v?esc(v):'Not filled'}</span></button>`}).join('')}</div>`;
+  const top=m.length?`<div class="warnb" id="warn"><div><b>${missingTitle(m.length)}</b>${t('missingBody')}<div class="chips">${m.map(r=>`<button type="button" class="cp" data-go="${stepOf(r[0])}" data-fk="${r[0]}">${r[1]}</button>`).join('')}</div></div></div>`
+    :`<div class="okb">${ICON.check}${t('okMessage')}</div>`;
+  return top+`<div class="sumg">${summary().map(([k,l],i)=>{const v=(S.draft[k]||'').trim();return `<button type="button" class="${v?'':'miss'}" data-go="${stepOf(k)}" data-fk="${k}" style="--i:${i}"><small>${l}</small><span>${v?esc(v):t('notFilled')}</span></button>`}).join('')}</div>`;
 }
 const SVG={
  nb:'<svg viewBox="0 0 46 58"><path d="M8 6h28a3 3 0 0 1 3 3v43H11a3 3 0 0 1-3-3z"/><path d="M8 49a3 3 0 0 1 3-3h28M16 16h16M16 23h10"/></svg>',
@@ -578,26 +728,32 @@ const SVG={
 };
 function typeHTML(){
   const d=S.draft;
-  const opt=(v,t,x,ic)=>`<button type="button" class="opt" data-opt="kind" data-val="${v}" aria-pressed="${d.kind===v}">${SVG[ic]}<b>${t}</b><span>${x}</span></button>`;
-  return `<div class="fld full" style="--i:0"><div class="opts">${opt('notebook','Practical cover','Front cover for the whole practical notebook','nb')}${opt('experiment','Experiment cover','Report cover, one for each experiment','ex')}</div></div>`;
+  const opt=(v,lbl,x,ic)=>`<button type="button" class="opt" data-opt="kind" data-val="${v}" aria-pressed="${d.kind===v}">${SVG[ic]}<b>${lbl}</b><span>${x}</span></button>`;
+  return `<div class="fld full" style="--i:0"><div class="opts">${opt('notebook',t('optNotebook_t'),t('optNotebook_s'),'nb')}${opt('experiment',t('optExperiment_t'),t('optExperiment_s'),'ex')}</div></div>`;
 }
 function lookHTML(){
   const d=S.draft;
-  const card=(v,t)=>`<button type="button" class="opt look" data-opt="tpl" data-val="${v}" aria-pressed="${d.tpl===v}" aria-label="${t} style"><div class="thumb" data-tpl="${v}"></div><b>${t}</b></button>`;
-  return `<div class="fld full" style="--i:0"><div class="opts looks">${card('classic','Classic')}${card('minimal','Minimal')}</div></div>`;
+  const card=(v,lbl)=>`<button type="button" class="opt look" data-opt="tpl" data-val="${v}" aria-pressed="${d.tpl===v}" aria-label="${lbl}"><div class="thumb" data-tpl="${v}"></div><b>${lbl}</b></button>`;
+  return `<div class="fld full" style="--i:0"><div class="opts looks">${card('classic',t('tplClassic'))}${card('minimal',t('tplMinimal'))}</div></div>`;
 }
 function panelHTML(i){
   const st=STEPS[i];
-  const head=`<div class="sh1"><div class="t">${ICON[st.ic]}</div><div><small>Step ${i+1} of ${STEPS.length}</small><h2 id="mTitle">${st.t}</h2><p>${st.s}</p></div></div>`;
-  if(st.custom==='style')return head+`<div class="fgrid">${styleHTML()}</div>`;
+  const stepLabel=LANG==='bn'?`ধাপ ${i+1} / ${STEPS.length}`:`Step ${i+1} of ${STEPS.length}`;
+  const head=`<div class="sh1"><div class="t">${ICON[st.ic]}</div><div><small>${stepLabel}</small><h2 id="mTitle">${st.t}</h2><p>${st.s}</p></div></div>`;
+  if(st.custom==='style')return head+bnNoticeHTML()+`<div class="fgrid">${styleHTML()}</div>`;
   if(st.custom==='type')return head+typeHTML();
   if(st.custom==='look')return head+lookHTML();
   if(st.custom==='review')return head+reviewHTML();
-  return head+`<div class="fgrid">${st.fields.map(fieldHTML).join('')}</div>`;
+  return head+bnNoticeHTML()+`<div class="fgrid">${st.fields.map(fieldHTML).join('')}</div>`;
+}
+let bnDismissed=false;
+function checkBnNotice(v){
+  const notice=$('#bnNotice');if(!notice)return;
+  notice.hidden=!(LANG==='en'&&!bnDismissed&&BN.test(v));
 }
 function onField(k,v){
   S.draft[k]=v;ack=false;
-  repaint();saving();updateNext();
+  repaint();saving();updateNext();checkBnNotice(v);
 }
 function bind(){
   const p=$('#panel');
@@ -608,8 +764,11 @@ function bind(){
     inp.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();
       const all=$$('input.inp',p),i=all.indexOf(inp);if(i<all.length-1)all[i+1].focus();else next()});
   });
+  const bnSwitch=$('#bnSwitch',p),bnCont=$('#bnContinue',p);
+  if(bnSwitch)bnSwitch.onclick=()=>setLang('bn');
+  if(bnCont)bnCont.onclick=()=>{bnDismissed=true;const n=$('#bnNotice');if(n)n.hidden=true};
   $$('.thumb',p).forEach(t=>{const box=document.createElement('div');box.className='cvbox';box.dataset.fill=1;t.appendChild(box);
-    paint(mountCover(box),{...SAMPLE,kind:S.draft.kind,tpl:t.dataset.tpl});autoFit(box)});
+    paint(mountCover(box),{...SAMPLE(),kind:S.draft.kind,tpl:t.dataset.tpl});autoFit(box)});
   $$('[data-opt]',p).forEach(b=>b.onclick=()=>{
     const g=b.dataset.opt;if(S.draft[g]===b.dataset.val)return;
     S.draft[g]=b.dataset.val;ack=false;
@@ -626,8 +785,8 @@ function buildProg(){
   $$('#prog button').forEach(b=>b.onclick=()=>go(+b.dataset.i));
 }
 buildProg();
-const nextLabel=()=>cur<LAST?'Continue <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
-  :`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg>${missing().length&&ack?'Create anyway':'Create cover'}`;
+const nextLabel=()=>cur<LAST?`${t('continueBtn')} <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`
+  :`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg>${missing().length&&ack?t('createAnyway'):t('createCover')}`;
 function updateNext(){const n=$('#next');if(!n.disabled)n.innerHTML=nextLabel()}
 function chrome(){
   $$('#prog button').forEach((b,i)=>{b.classList.toggle('on',i<=cur);b.setAttribute('aria-selected',i===cur)});
@@ -648,7 +807,23 @@ $('#next').onclick=next;$('#back').onclick=()=>go(cur-1);
 function guarded(run){
   if(!missing().length||ack)return run();
   ack=true;updateNext();const w=$('#warn');if(w){w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake')}
-  toast('Some details are empty. Tap again to continue anyway.');
+  toast(t('toastEmpty'));
+}
+/* ================= i18n DOM refresh + language switching ================= */
+function applyI18n(root=document){
+  $$('[data-i18n]',root).forEach(el=>{el.textContent=t(el.dataset.i18n)});
+  const back=$('#back');if(back)back.innerHTML='← <span data-i18n="back">'+t('back')+'</span>';
+  const lt=$('#langToggle');if(lt)lt.textContent=LANG==='en'?t('langBnTitle'):t('langEnTitle');
+  updateNext();
+}
+function setLang(l){
+  if(l!=='en'&&l!=='bn'||LANG===l)return;
+  LANG=l;S.lang=l;persist();bnDismissed=false;
+  applyI18n();
+  STEPS=stepsFor(S.draft.kind);LAST=STEPS.length-1;buildProg();
+  repaint();
+  if(cur>=0){$('#panel').innerHTML=panelHTML(cur);bind();chrome()}
+  if(res.dataset.s==='done'){$('#rname').textContent=t('readySub')}
 }
 
 /* ================= RESULT + PRINT ================= */
@@ -676,19 +851,19 @@ function morph(mini){
 }
 function create(){
   if(!mc.classList.contains('mini'))morph(true);
-  $('#rname').textContent='A4 \u00b7 ready to print';
+  $('#rname').textContent=t('readySub');
   res.dataset.s='done';
   S.created=true;persist(); // survives a refresh or closing the tab
 }
 function showReady(){ // restore the "ready" card without animation
   mc.classList.add('mini');mc.style.cssText='';
-  $('#rname').textContent='A4 \u00b7 ready to print';res.dataset.s='done';
+  $('#rname').textContent=t('readySub');res.dataset.s='done';
 }
 async function printCover(){
   repaint();
   // make sure the fonts and logo are really loaded before the print preview is taken
   try{
-    await Promise.all(['400 18pt Nunito','700 22pt Nunito','italic 400 18pt Nunito'].map(f=>document.fonts.load(f)));
+    await Promise.all([['400 18pt Nunito'],['700 22pt Nunito'],['italic 400 18pt Nunito'],['400 18pt BanglaBook','\u0986']].map(a=>document.fonts.load(a[0],a[1]).catch(()=>{})));
     await document.fonts.ready;
   }catch(_){}
   await Promise.all($$('img',exp.el).map(i=>i.decode?i.decode().catch(()=>{}):0));
@@ -732,6 +907,7 @@ function openModal(step=0){
   if(location.hash!=='#create')history.pushState(null,'','#create');
   modal.hidden=false;document.body.classList.add('lock');
   cur=-1;$('#panel').innerHTML='';
+  applyI18n();
   repaint();go(step);
   if(S.created)showReady();
   requestAnimationFrame(()=>{fit(pvBox);requestAnimationFrame(()=>{modal.classList.add('open');fit(pvBox);
@@ -752,7 +928,33 @@ addEventListener('keydown',e=>{
   if(e.key==='Tab'){const f=$$('button:not([hidden]):not(:disabled),input,select',modal).filter(n=>n.offsetParent);if(!f.length)return;
     const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
 });
-function route(){const h=location.hash;if(h==='#create'||h==='#edit'){if(modal.hidden||!modal.classList.contains('open'))openModal(0)}else if(!modal.hidden&&modal.classList.contains('open'))closeModal()}
+
+/* ---- language picker (first run) + in-flow switch ---- */
+const langModal=$('#langModal');
+function openLangModal(){
+  applyI18n(langModal);
+  langModal.hidden=false;document.body.classList.add('lock');
+  requestAnimationFrame(()=>langModal.classList.add('open'));
+}
+function closeLangModal(){
+  langModal.classList.remove('open');
+  setTimeout(()=>{langModal.hidden=true;if(modal.hidden)document.body.classList.remove('lock')},RM?0:450);
+}
+$$('#langModal [data-lang]').forEach(b=>b.onclick=()=>{
+  setLang(b.dataset.lang);closeLangModal();
+  if(location.hash==='#create'||location.hash==='#edit')openModal(0);
+  else{history.pushState(null,'','#create');openModal(0)}
+});
+$('#langClose').onclick=()=>{closeLangModal();if(location.hash==='#create'||location.hash==='#edit')history.replaceState(null,'',location.pathname+location.search)};
+langModal.addEventListener('mousedown',e=>{if(e.target===langModal)$('#langClose').click()});
+$('#langToggle').onclick=()=>setLang(LANG==='en'?'bn':'en');
+function route(){
+  const h=location.hash;
+  if(h==='#create'||h==='#edit'){
+    if(!S.lang){if(langModal.hidden)openLangModal();return}
+    if(modal.hidden||!modal.classList.contains('open'))openModal(0);
+  }else if(!modal.hidden&&modal.classList.contains('open'))closeModal();
+}
 addEventListener('hashchange',route);addEventListener('popstate',route);
 
 /* ================= PAGE MOTION ================= */
