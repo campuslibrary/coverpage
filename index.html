@@ -164,12 +164,12 @@ a{color:inherit}
 .t-minimal .strip{position:absolute;left:9mm;top:9mm;bottom:9mm;width:9mm;background:var(--ac)}
 .t-minimal .strip::after{content:"";position:absolute;left:0;right:0;top:0;height:24mm;background:var(--ac2)}
 .t-minimal .in{position:absolute;left:30mm;right:19mm;top:19mm;bottom:19mm;display:flex;flex-direction:column}
-.t-minimal .top{display:flex;align-items:center;gap:6mm}
-.t-minimal .top img{width:25mm}
-.t-minimal .col{font-size:21pt;font-weight:900;line-height:1.05;letter-spacing:.3px}
-.t-minimal .loc{font-size:11.5pt;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#555;margin-top:1.5mm}
-.t-minimal .dept{margin-top:26mm;font-size:13pt;font-weight:800;letter-spacing:5px;text-transform:uppercase;color:var(--ac2)}
-.t-minimal .ttl{font-size:48pt;font-weight:900;line-height:.98;letter-spacing:-1px;margin-top:3mm;max-width:118mm;overflow-wrap:anywhere}
+.t-minimal .top{display:flex;align-items:center;gap:7mm}
+.t-minimal .top img{width:30mm}
+.t-minimal .col{font-size:25pt;font-weight:900;line-height:1.1;letter-spacing:.3px}
+.t-minimal .loc{font-size:13pt;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#555;margin-top:1.5mm}
+.t-minimal .dept{margin-top:7mm;font-size:15pt;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:var(--ac);border-left:2.2mm solid var(--ac2);padding:1mm 0 1mm 4mm}
+.t-minimal .ttl{font-size:48pt;font-weight:900;line-height:.98;letter-spacing:-1px;margin-top:22mm;max-width:118mm;overflow-wrap:anywhere}
 .t-minimal .ttl.long{font-size:32pt}
 .t-minimal .ttl::after{content:"";display:block;width:26mm;height:1.6mm;background:var(--ac);margin-top:7mm}
 .t-minimal dl{margin:9mm 0 0}
@@ -184,8 +184,7 @@ a{color:inherit}
 .t-minimal .en .no span:empty{display:inline-block;min-width:22mm;height:1em}
 .t-minimal .nm{margin-top:6mm;font-size:18pt;font-weight:800;line-height:1.25;padding:0 0 4mm;border-bottom:.4mm solid #111;min-height:26mm;overflow-wrap:anywhere}
 .t-minimal .nm small{display:block;font-size:9.5pt;letter-spacing:2px;text-transform:uppercase;color:#6b7280;font-weight:800;margin-bottom:2mm}
-.k-exp.t-minimal .dept{margin-top:9mm}
-.k-exp.t-minimal .ttl{font-size:36pt}
+.k-exp.k-exp.t-minimal .ttl{font-size:36pt;margin-top:9mm}
 .k-exp.t-minimal .ttl.long{font-size:26pt}
 .k-exp.t-minimal dl{margin-top:3mm}
 .k-exp.t-minimal .dr{padding:2mm 0}
@@ -194,7 +193,9 @@ a{color:inherit}
    distort Bengali conjuncts, so neutralize them wherever the cover language is Bangla. */
 .cv.lang-bn .col,.cv.lang-bn .loc,.cv.lang-bn .ell,.cv.lang-bn .ttl,.cv.lang-bn .lab,
 .cv.lang-bn .dept,.cv.lang-bn .bot h4,.cv.lang-bn .en .no small,.cv.lang-bn .nm small,
-.cv.lang-bn .sub,.cv.lang-bn .exn .l,.cv.lang-bn .r .l,.cv.lang-bn dt{letter-spacing:0!important;text-transform:none!important;font-style:normal!important}
+.cv.cv.lang-bn .dept,.cv.lang-bn .ell{letter-spacing:0!important;text-transform:none!important}
+.cv.lang-bn.t-minimal .dept{font-size:22pt}
+.lang-bn .sub,.cv.lang-bn .exn .l,.cv.lang-bn .r .l,.cv.lang-bn dt{letter-spacing:0!important;text-transform:none!important;font-style:normal!important}
 #exportHost{position:fixed;left:0;top:0;width:210mm;height:297mm;opacity:0;pointer-events:none;z-index:-1}
 
 /* ---------- modal ---------- */
@@ -488,23 +489,23 @@ const I18N={
  lbl_courseTitle:{en:'Course title',bn:'কোর্সের নাম'},
  ph_courseTitle:{en:'e.g. Electricity & Magnetism',bn:'যেমন: তড়িৎ ও চুম্বকত্ব'},
  lbl_courseCode:{en:'Course code',bn:'কোর্স কোড'},
- ph_courseCode:{en:'e.g. 212808',bn:'যেমন: 212808'},
+ ph_courseCode:{en:'e.g. 212808',bn:'যেমন: ২১২৮০৮'},
  lbl_session:{en:'Session',bn:'সেশন'},
- ph_session:{en:'e.g. 2023-24',bn:'যেমন: 2023-24'},
+ ph_session:{en:'e.g. 2023-24',bn:'যেমন: ২০২৩-২৪'},
  lbl_academicYear:{en:'Academic year',bn:'শিক্ষাবর্ষ'},
  lbl_class:{en:'Class',bn:'শ্রেণি'},
  ph_academicYear:{en:'e.g. Hons. 1st year',bn:'যেমন: অনার্স ১ম বর্ষ'},
  lbl_examCode:{en:'Examination code',bn:'পরীক্ষার কোড'},
- ph_examCode:{en:'e.g. 2201',bn:'যেমন: 2201'},
+ ph_examCode:{en:'e.g. 2201',bn:'যেমন: ২২০১'},
  lbl_roll:{en:'Roll no.',bn:'রোল নং'},
- ph_roll:{en:'e.g. 50',bn:'যেমন: 50'},
+ ph_roll:{en:'e.g. 50',bn:'যেমন: ৫০'},
  lbl_regNo:{en:'Registration no.',bn:'রেজিস্ট্রেশন নং'},
- ph_regNo:{en:'e.g. 20230001',bn:'যেমন: 20230001'},
+ ph_regNo:{en:'e.g. 20230001',bn:'যেমন: ২০২৩০০০১'},
  lbl_expNo:{en:'Experiment no.',bn:'পরীক্ষণ নং'},
- ph_expNo:{en:'e.g. 05',bn:'যেমন: 05'},
+ ph_expNo:{en:'e.g. 05',bn:'যেমন: ০৫'},
  lbl_pracYear:{en:'Practical year',bn:'ব্যবহারিক বর্ষ'},
  lbl_pracExamYear:{en:'Practical exam year',bn:'ব্যবহারিক পরীক্ষার সাল'},
- ph_pracYear:{en:'e.g. 2026',bn:'যেমন: 2026'},
+ ph_pracYear:{en:'e.g. 2026',bn:'যেমন: ২০২৬'},
  lbl_expDate:{en:'Date of experiment',bn:'পরীক্ষণের তারিখ'},
  lbl_subDate:{en:'Date of submission',bn:'জমাদানের তারিখ'},
  ph_date:{en:'dd-mm-yyyy',bn:'দিন-মাস-বছর'},
@@ -516,7 +517,8 @@ const I18N={
  lbl_coverTitle:{en:'Cover title',bn:'কভারের শিরোনাম'},
  lbl_studentName:{en:'Student Name',bn:'শিক্ষার্থীর নাম'},
  defaultTitle:{en:'Practical Notebook',bn:'প্র্যাকটিক্যাল খাতা'},
- deptPrefix:{en:'Department of ',bn:'বিভাগ: '},
+ deptPrefix:{en:'Department of ',bn:''},
+ deptSuffix:{en:'',bn:' বিভাগ'},
  submittedBy:{en:'Submitted by',bn:'উপস্থাপনায়'},
  labReport:{en:'LABORATORY REPORT',bn:'ল্যাবরেটরি রিপোর্ট'},
   practicalExam:{en:'Practical Examination',bn:'ব্যবহারিক পরীক্ষা'},
@@ -548,30 +550,30 @@ const WM='<img class="wm" src="logo.png" alt="">';
 const CLS_HEAD=o=>`<div class="hd">${LG}<div class="col">${t('collegeName')}</div><div class="loc">${t('collegeLoc')}</div>${o?'<div class="orn"><i></i><b></b><i></i></div>':''}</div>`;
 const MIN_TOP=()=>`<div class="top"><img src="logo.png" alt="Institution logo"><div><div class="col">${t('collegeName')}</div><div class="loc">${t('collegeLoc')}</div></div></div>`;
 function buildCover(tpl,kind){
- const dp=t('deptPrefix');
+ const dp=LANG==='bn'?'':t('deptPrefix'),ds=t('deptSuffix');
  if(tpl==='classic'&&kind==='notebook')
   return `${WM}<div class="f1"></div><div class="f2"></div><div class="in">
   ${CLS_HEAD(1)}
-  <div class="mid"><div class="tb"><div class="ell">${dp}<span data-f="department"></span></div><div class="ttl" data-f="title"></div>
+  <div class="mid"><div class="tb"><div class="ell">${dp}<span data-f="department"></span>${ds}</div><div class="ttl" data-f="title"></div>
    <div class="prac">${t('practicalExam')} &ndash; <span class="yr" data-f="prac-year" data-boxes="4"></span></div></div>
    <div class="cr"><div class="rows">${R1(t('lbl_courseTitle'),'course-title')}${R1(t('lbl_courseCode'),'course-code')}${R1(t('lbl_session'),'session')}</div></div></div>
   <div class="sb"><div class="sub">${t('submittedBy')}</div><div class="rows">${R1(t('lbl_name'),'name')}${R1(t('lbl_academicYear'),'academic-year')}${R1(t('lbl_examCode'),'exam-code')}${R1(t('lbl_roll'),'roll')}${R1(t('lbl_regNo'),'reg-no')}</div></div></div>`;
  if(tpl==='classic'&&kind==='experiment')
   return `${WM}<div class="f1"></div><div class="f2"></div><div class="in">
   ${CLS_HEAD(1)}
-  <div class="mid"><div class="tb"><div class="ell">${dp}<span data-f="department"></span></div><div class="lab" data-f="exp-title"></div>
+  <div class="mid"><div class="tb"><div class="ell">${dp}<span data-f="department"></span>${ds}</div><div class="lab" data-f="exp-title"></div>
    <div class="prac">${t('practicalExam')} &ndash; <span class="yr" data-f="prac-year" data-boxes="4"></span></div></div>
    <div class="cr"><div class="rows">${R1(t('lbl_expNo'),'exp-no')}${R1(t('lbl_expDate'),'exp-date')}${R1(t('lbl_subDate'),'sub-date')}</div>
    <div class="exn"><span class="l">${t('lbl_expName')}</span><span class="c">:</span><span class="v" data-f="exp-name"></span></div></div></div>
   <div class="sb"><div class="sub">${t('submittedBy')}</div><div class="rows">${R1(t('lbl_studentName'),'name')}${R1(t('lbl_class'),'academic-year')}${R1(t('lbl_roll'),'roll')}${R1(t('lbl_examCode'),'exam-code')}${R1(t('lbl_regNo'),'reg-no')}${R1(t('lbl_session'),'session')}</div></div></div>`;
  if(tpl==='minimal'&&kind==='notebook')
   return `${WM}<div class="fr"></div><div class="strip"></div><div class="in">${MIN_TOP()}
-  <div class="dept">${dp}<span data-f="department"></span></div><div class="ttl" data-f="title"></div>
+  <div class="ttl" data-f="title"></div><div class="dept">${dp}<span data-f="department"></span>${ds}</div>
   <dl>${R3(t('lbl_courseTitle'),'course-title')}${R3(t('lbl_courseCode'),'course-code')}${R3(t('lbl_session'),'session')}</dl>
   <div class="bot"><h4>${t('submittedBy')}</h4><dl>${R3(t('lbl_name'),'name')}${R3(t('lbl_academicYear'),'academic-year')}${R3(t('lbl_examCode'),'exam-code')}${R3(t('lbl_roll'),'roll')}${R3(t('lbl_regNo'),'reg-no')}</dl></div></div>`;
  // minimal-experiment
  return `${WM}<div class="fr"></div><div class="strip"></div><div class="in">${MIN_TOP()}
-  <div class="dept">${dp}<span data-f="department"></span> &middot; ${t('practicalWord')} <span data-f="prac-year"></span></div><div class="ttl" data-f="exp-title"></div>
+  <div class="ttl" data-f="exp-title"></div><div class="dept">${dp}<span data-f="department"></span>${ds} &middot; ${t('practicalWord')} <span data-f="prac-year"></span></div>
   <div class="en"><div class="no"><small>${t('lbl_expNo')}</small><span data-f="exp-no"></span></div></div>
   <div class="nm"><small>${t('lbl_expName')}</small><span data-f="exp-name"></span></div>
   <dl>${R3(t('lbl_expDate'),'exp-date')}${R3(t('lbl_subDate'),'sub-date')}</dl>
@@ -595,6 +597,7 @@ function mountCover(host,{anim=false,fixed=false,print=false}={}){
 }
 const BN=/[\u0980-\u09FF]/;
 function glen(t){try{return [...new Intl.Segmenter('bn',{granularity:'grapheme'}).segment(t)].length}catch(e){return t.length}}
+
 function paint(inst,d){
   const kind=inst.fixed?'notebook':(d.kind||'notebook'),tpl=inst.fixed?'classic':(d.tpl||'classic');
   if(inst.sig!==kind+tpl+LANG)renderCover(inst,kind,tpl);
@@ -639,7 +642,7 @@ function saving(){clearTimeout(saveT);saveT=setTimeout(persist,400)}
 const prev=mountCover($('#pvBox'),{anim:true});
 const exp=mountCover($('#exportHost'),{print:true});
 const SAMPLE_EN={title:'Practical Notebook',department:'Physics','course-title':'Electricity & Magnetism','course-code':'212808',session:'2023-24',name:'Your Name','academic-year':'Hons. 3rd year','exam-code':'2201',roll:'50','reg-no':'20230001','exp-no':'05','exp-date':'09-09-2026','sub-date':'20-11-2026','exp-name':'Determination of g using a simple pendulum','prac-year':'2026','exp-title':'LABORATORY REPORT'};
-const SAMPLE_BN={title:'প্র্যাকটিক্যাল খাতা',department:'পদার্থবিজ্ঞান','course-title':'তড়িৎ ও চুম্বকত্ব','course-code':'212808',session:'2023-24',name:'আপনার নাম','academic-year':'অনার্স ৩য় বর্ষ','exam-code':'2201',roll:'50','reg-no':'20230001','exp-no':'05','exp-date':'09-09-2026','sub-date':'20-11-2026','exp-name':'সরল দোলকের সাহায্যে g নির্ণয়','prac-year':'2026','exp-title':'ল্যাবরেটরি রিপোর্ট'};
+const SAMPLE_BN={title:'প্র্যাকটিক্যাল খাতা',department:'পদার্থবিজ্ঞান','course-title':'তড়িৎ ও চুম্বকত্ব','course-code':'২১২৮০৮',session:'২০২৩-২৪',name:'আপনার নাম','academic-year':'অনার্স ৩য় বর্ষ','exam-code':'২২০১',roll:'৫০','reg-no':'২০২৩০০০১','exp-no':'০৫','exp-date':'০৯-০৯-২০২৬','sub-date':'২০-১১-২০২৬','exp-name':'সরল দোলকের সাহায্যে g নির্ণয়','prac-year':'২০২৬','exp-title':'ল্যাবরেটরি রিপোর্ট'};
 const SAMPLE=()=>LANG==='bn'?SAMPLE_BN:SAMPLE_EN;
 const pvBox=$('#pvBox');
 new ResizeObserver(()=>fit(pvBox)).observe($('#pvs'));
