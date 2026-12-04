@@ -92,26 +92,87 @@ a{color:inherit}
 /* ---------- cover page (used for preview, hero and export) ---------- */
 .cvbox{position:relative;overflow:hidden;flex:none}
 .cvbox>.cv{position:absolute;top:0;left:0;transform-origin:0 0}
-.cv{width:210mm;height:297mm;background:#fff;color:#000;font-family:var(--font);display:flex}
-.cv .outer{padding:5mm;border:1px solid #000;width:100%;height:100%}
-.cv .inner{border:2px solid #000;width:100%;height:100%;position:relative;overflow:hidden}
-.cv .wm{position:absolute;top:50%;left:50%;width:150mm;height:150mm;transform:translate(-50%,-50%);object-fit:contain;opacity:.12;z-index:1}
-.cv .content{position:relative;z-index:2;width:100%;height:100%;display:flex;flex-direction:column;padding:10mm}
-.cv .head{display:flex;justify-content:space-between;align-items:flex-start;gap:6mm}
-.cv .head h1{font-size:22pt;font-weight:bold;margin:10mm 1mm 1mm 5mm;letter-spacing:1px;text-transform:uppercase;color:#000}
-.cv .head p{font-size:22pt;margin:1mm 1mm 1mm 5mm}
-.cv .logo{width:37mm;height:auto;flex:none;margin:10mm 5mm 1mm 1mm}
-.cv .cbody{flex-grow:1;display:flex;flex-direction:column;margin:1mm}
-.cv .ctitle{font-size:22pt;font-weight:bold;margin:15mm 1mm 1mm 5mm;min-height:1.2em}
-.cv table{border-collapse:collapse;table-layout:fixed;font-size:18pt;width:100%;max-width:165mm;margin:5mm 1mm 1mm 5mm}
-.cv td{padding:4px 2px 4px 10px;vertical-align:bottom;overflow-wrap:anywhere;font-weight:700}
-.cv td:first-child{width:44%}.cv td:nth-child(2){width:6%}
-.cv td:last-child:empty{border-bottom:1px dotted #000}
-.cv .spacer{flex:1;min-height:0}
-.cv .csub{margin-bottom:12mm}
-.cv .subt{font-size:18pt;font-style:italic;margin:0 0 5mm 5mm}
-.cv tr,.cv .ctitle{transition:background .3s}
-.cv tr.hl td,.cv .ctitle.hl{background:rgba(234,88,12,.22)}
+.cv{width:210mm;height:297mm;background:#fff;color:#111;font-family:var(--font);position:relative;overflow:hidden;line-height:normal}
+.cv *{box-sizing:border-box}
+.cv .wm{position:absolute;left:50%;top:52%;width:140mm;transform:translate(-50%,-50%);opacity:.07;z-index:0}
+.cv .in{z-index:1}
+.cv [data-f="department"]:empty{display:inline-block;min-width:30mm;border-bottom:.3mm dotted currentColor}
+.cv .hl{background:rgba(234,88,12,.22)}
+.cv dl{margin:0}
+.cv dd{margin:0}
+
+/* ===== Classic ===== */
+.t-classic{--ac:#1f3a8a}
+.t-classic .f1{position:absolute;inset:8mm;border:.35mm solid var(--ac)}
+.t-classic .f2{position:absolute;inset:10mm;border:1.2mm solid var(--ac)}
+.t-classic .in{position:absolute;inset:10mm;padding:7mm 15mm 9mm;display:flex;flex-direction:column;align-items:center}
+.t-classic .hd{display:flex;flex-direction:column;align-items:center;width:100%}
+.t-classic .logo{width:27mm}
+.t-classic .col{font-size:29pt;font-weight:900;color:var(--ac);letter-spacing:.5px;margin-top:3mm;line-height:1.1;text-align:center}
+.t-classic .loc{font-size:13pt;font-weight:600;letter-spacing:3px;color:#333;margin-top:1.5mm;text-transform:uppercase}
+.t-classic .orn{display:flex;align-items:center;gap:3mm;margin:4mm 0 0;width:80mm}
+.t-classic .orn i{flex:1;height:.3mm;background:var(--ac)}
+.t-classic .orn b{width:2.2mm;height:2.2mm;background:var(--ac);transform:rotate(45deg)}
+.t-classic .mid{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.t-classic .ell{border:.5mm solid var(--ac);border-radius:50%/50%;padding:2.2mm 16mm;font-size:19pt;font-weight:800;color:var(--ac);letter-spacing:1px;text-transform:uppercase;text-align:center}
+.t-classic .ttl{font-size:34pt;font-weight:900;letter-spacing:2px;text-transform:uppercase;margin-top:7mm;text-align:center;line-height:1.1;overflow-wrap:anywhere}
+.t-classic .ttl.long{font-size:25pt}
+.t-classic .rows{width:100%;margin-top:5mm}
+.t-classic .r{display:flex;align-items:flex-end;font-size:14.5pt;margin:2.8mm 0}
+.t-classic .r .l{width:50mm;font-weight:700;flex:none}
+.t-classic .r .c{width:6mm;flex:none;font-weight:700}
+.t-classic .r .v{flex:1;min-width:0;border-bottom:.3mm dotted #222;padding:0 2mm .4mm;font-weight:700;min-height:1.35em;overflow-wrap:anywhere}
+.t-classic .sb{width:100%}
+.t-classic .sub{width:max-content;font-size:15pt;font-style:italic;font-weight:700;color:var(--ac)}
+.t-classic .sub::after{content:"";display:block;width:100%;height:.4mm;background:var(--ac);margin-top:1mm}
+.t-classic .sb .rows{margin-top:1mm}
+.t-classic .yr{display:inline-flex;margin-left:3mm;vertical-align:middle;border:.4mm solid var(--ac)}
+.t-classic .yr span{width:10mm;height:10mm;display:grid;place-items:center;font-size:16pt;font-weight:800;color:var(--ac);border-left:.4mm solid var(--ac)}
+.t-classic .yr span:first-child{border-left:0}
+.t-classic .lab{font-size:34pt;font-weight:900;color:var(--ac);letter-spacing:1px;margin-top:5mm;line-height:1.05;text-align:center}
+.t-classic .prac{font-size:17pt;font-weight:800;margin-top:4mm;display:flex;align-items:center;justify-content:center}
+.t-classic .exn{width:100%;display:flex;font-size:14.5pt;font-weight:700;margin-top:5mm}
+.t-classic .exn .l{width:50mm;flex:none;line-height:11mm}
+.t-classic .exn .c{width:6mm;flex:none;line-height:11mm}
+.t-classic .exn .v{flex:1;min-width:0;line-height:11mm;min-height:33mm;overflow-wrap:anywhere;background:radial-gradient(circle at .6mm 10.7mm,#222 .16mm,transparent .21mm) 0 0/1.3mm 11mm}
+.k-exp.t-classic .in{padding-top:6mm}
+.k-exp.t-classic .logo{width:23mm}
+.k-exp.t-classic .col{font-size:26pt}
+.k-exp.t-classic .loc{font-size:12pt}
+.k-exp.t-classic .ell{font-size:17pt;padding:1.8mm 14mm}
+.k-exp.t-classic .rows{margin-top:6mm}
+
+/* ===== Minimal ===== */
+.t-minimal{--ac:#14532d;--ac2:#16a34a}
+.t-minimal .fr{position:absolute;inset:9mm;border:.3mm solid #111}
+.t-minimal .strip{position:absolute;left:9mm;top:9mm;bottom:9mm;width:9mm;background:var(--ac)}
+.t-minimal .strip::after{content:"";position:absolute;left:0;right:0;top:0;height:24mm;background:var(--ac2)}
+.t-minimal .in{position:absolute;left:30mm;right:19mm;top:19mm;bottom:19mm;display:flex;flex-direction:column}
+.t-minimal .top{display:flex;align-items:center;gap:6mm}
+.t-minimal .top img{width:25mm}
+.t-minimal .col{font-size:21pt;font-weight:900;line-height:1.05;letter-spacing:.3px}
+.t-minimal .loc{font-size:11.5pt;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#555;margin-top:1.5mm}
+.t-minimal .dept{margin-top:26mm;font-size:13pt;font-weight:800;letter-spacing:5px;text-transform:uppercase;color:var(--ac2)}
+.t-minimal .ttl{font-size:48pt;font-weight:900;line-height:.98;letter-spacing:-1px;margin-top:3mm;max-width:118mm;overflow-wrap:anywhere}
+.t-minimal .ttl.long{font-size:32pt}
+.t-minimal .ttl::after{content:"";display:block;width:26mm;height:1.6mm;background:var(--ac);margin-top:7mm}
+.t-minimal dl{margin:9mm 0 0}
+.t-minimal .dr{display:flex;align-items:baseline;border-bottom:.25mm solid #cfcfcf;padding:2.4mm 0}
+.t-minimal .dr dt{width:54mm;flex:none;font-size:9.5pt;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#6b7280}
+.t-minimal .dr dd{flex:1;min-width:0;font-size:15pt;font-weight:800;min-height:1.4em;overflow-wrap:anywhere}
+.t-minimal .bot{margin-top:auto}
+.t-minimal .bot h4{margin:0 0 1mm;font-size:11pt;letter-spacing:5px;text-transform:uppercase;color:var(--ac);font-weight:900}
+.t-minimal .en{display:flex;align-items:flex-end;gap:7mm;margin-top:6mm}
+.t-minimal .en .no{font-size:52pt;font-weight:900;line-height:.85;color:var(--ac)}
+.t-minimal .en .no small{display:block;font-size:10pt;letter-spacing:4px;text-transform:uppercase;color:var(--ac2);font-weight:800;margin-bottom:2mm}
+.t-minimal .en .no span:empty{display:inline-block;min-width:22mm;height:1em}
+.t-minimal .nm{margin-top:6mm;font-size:18pt;font-weight:800;line-height:1.25;padding:0 0 4mm;border-bottom:.4mm solid #111;min-height:26mm;overflow-wrap:anywhere}
+.t-minimal .nm small{display:block;font-size:9.5pt;letter-spacing:2px;text-transform:uppercase;color:#6b7280;font-weight:800;margin-bottom:2mm}
+.k-exp.t-minimal .dept{margin-top:9mm}
+.k-exp.t-minimal .ttl{font-size:36pt}
+.k-exp.t-minimal dl{margin-top:3mm}
+.k-exp.t-minimal .dr{padding:2mm 0}
+.k-exp.t-minimal .bot dl{margin-top:0}
 #exportHost{position:fixed;left:0;top:0;width:210mm;height:297mm;opacity:0;pointer-events:none;z-index:-1}
 
 /* ---------- modal ---------- */
@@ -161,6 +222,14 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:44px;background
 .note{margin:0;font-size:13px;color:var(--mute)}
 .lock-note{display:flex;gap:10px;align-items:center;margin-top:6px;padding:12px 14px;border-radius:14px;background:#fbf5ee;color:var(--mute);font-size:13px}
 .lock-note svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px 14px 13px;border:1.5px solid var(--line);border-radius:18px;background:#fffcf9;transition:border-color .2s,box-shadow .25s,background .2s,transform .3s var(--spring)}
+.opt:hover{border-color:#f0c8a2;transform:translateY(-2px)}
+.opt svg{width:46px;height:58px;margin-bottom:6px;fill:none;stroke:var(--ink2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.opt b{font-size:15px;letter-spacing:-.01em}
+.opt span{font-size:12.5px;color:var(--mute);font-weight:500;line-height:1.35}
+.opt[aria-pressed=true]{border-color:var(--a1);background:#fff7ed;box-shadow:0 0 0 4px rgba(234,88,12,.12)}
+.opt[aria-pressed=true] svg{stroke:var(--a1)}
 .warnb{display:flex;gap:12px;padding:14px 16px;border-radius:16px;background:#fff7ed;border:1px solid #fed7aa;margin-bottom:16px;color:#9a3412;font-size:13.5px}
 .warnb.shake{animation:shake .5s}
 .warnb b{display:block;margin-bottom:6px;color:#7c2d12}
@@ -170,7 +239,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:44px;background
 .sumg{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
 .sumg button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;min-width:0;transition:transform .3s var(--ease),border-color .2s,box-shadow .3s;animation:rise .5s var(--ease) both;animation-delay:calc(var(--i)*40ms + 100ms)}
 .sumg button:hover{transform:translateY(-2px);border-color:#f0c8a2;box-shadow:0 10px 20px -12px rgba(154,52,18,.4)}
-.sumg button[data-fk="reg-no"]{grid-column:1/-1}
+.sumg button[data-fk="reg-no"],.sumg button[data-fk="exp-name"]{grid-column:1/-1}
 .sumg small{font-size:11px;color:var(--mute);font-weight:600}
 .sumg span{font-size:14px;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sumg .miss span{color:#c2410c}
@@ -269,7 +338,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:44px;background
       <div class="info">
         <h1>Practical cover pages, <em>done in a minute.</em></h1>
         <p>Answer a few quick steps and get a clean A4 cover for your notebook.</p>
-        <ul><li>Step-by-step form</li><li>Print-ready A4 cover</li><li>Stays on your device</li></ul>
+        <ul><li>Notebook and experiment covers</li><li>Classic or minimal layout</li><li>Print-ready A4, stays on your device</li></ul>
       </div>
       <div class="stage" id="stage" aria-hidden="true">
         <div class="stack" id="stack">
@@ -329,24 +398,61 @@ const CW=793.7,CH=1122.5; // 210mm x 297mm in px
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ================= COVER ================= */
-const row=(l,k)=>`<tr><td>${l}</td><td>:</td><td data-f="${k}"></td></tr>`;
-const COVER=`<div class="outer"><div class="inner"><img class="wm" src="logo.png" alt="">
-<div class="content"><div class="head"><div><h1>GOVT. SAADAT COLLEGE</h1><p>Karatia, Tangail.</p></div><img class="logo" src="logo.png" alt="Institution logo"></div>
-<div class="cbody"><div class="ctitle" data-f="title"></div>
-<table><tbody>${row('Department','department')}${row('Course Title','course-title')}${row('Course Code','course-code')}${row('Session','session')}</tbody></table>
-<div class="spacer"></div>
-<div class="csub"><p class="subt">Submitted by &mdash;</p>
-<table><tbody>${row('Name','name')}${row('Academic Year','academic-year')}${row('Examination Code','exam-code')}${row('Class Roll No.','class-roll')}${row('Registration No.','reg-no')}</tbody></table></div>
-</div></div></div></div>`;
+const R1=(l,k)=>`<div class="r"><span class="l">${l}</span><span class="c">:</span><span class="v" data-f="${k}"></span></div>`;
+const R3=(l,k)=>`<div class="dr"><dt>${l}</dt><dd data-f="${k}"></dd></div>`;
+const LG='<img class="logo" src="logo.png" alt="Institution logo">';
+const WM='<img class="wm" src="logo.png" alt="">';
+const CLS_HEAD=o=>`<div class="hd">${LG}<div class="col">GOVT. SAADAT COLLEGE</div><div class="loc">Karatia, Tangail</div>${o?'<div class="orn"><i></i><b></b><i></i></div>':''}</div>`;
+const MIN_TOP=`<div class="top"><img src="logo.png" alt="Institution logo"><div><div class="col">GOVT. SAADAT COLLEGE</div><div class="loc">Karatia, Tangail</div></div></div>`;
+const COVERS={
+ 'classic-notebook':`${WM}<div class="f1"></div><div class="f2"></div><div class="in">
+  ${CLS_HEAD(1)}
+  <div class="mid"><div class="ell">Department of <span data-f="department"></span></div><div class="ttl" data-f="title"></div>
+   <div class="rows">${R1('Course Title','course-title')}${R1('Course Code','course-code')}${R1('Session','session')}</div></div>
+  <div class="sb"><div class="sub">Submitted by</div><div class="rows">${R1('Name','name')}${R1('Academic Year','academic-year')}${R1('Examination Code','exam-code')}${R1('Roll No.','roll')}${R1('Registration No.','reg-no')}</div></div></div>`,
+ 'classic-experiment':`${WM}<div class="f1"></div><div class="f2"></div><div class="in">
+  ${CLS_HEAD(0)}
+  <div class="mid"><div class="ell">Department of <span data-f="department"></span></div><div class="lab">LABORATORY REPORT</div>
+   <div class="prac">Practical Examination &ndash; <span class="yr" data-f="prac-year" data-boxes="4"></span></div>
+   <div class="rows">${R1('Experiment No.','exp-no')}${R1('Date of Experiment','exp-date')}${R1('Date of Submission','sub-date')}</div>
+   <div class="exn"><span class="l">Experiment Name</span><span class="c">:</span><span class="v" data-f="exp-name"></span></div></div>
+  <div class="sb"><div class="sub">Submitted by</div><div class="rows">${R1('Student Name','name')}${R1('Class','academic-year')}${R1('Roll No.','roll')}${R1('Examination Code','exam-code')}${R1('Registration No.','reg-no')}${R1('Session','session')}</div></div></div>`,
+ 'minimal-notebook':`${WM}<div class="fr"></div><div class="strip"></div><div class="in">${MIN_TOP}
+  <div class="dept">Department of <span data-f="department"></span></div><div class="ttl" data-f="title"></div>
+  <dl>${R3('Course Title','course-title')}${R3('Course Code','course-code')}${R3('Session','session')}</dl>
+  <div class="bot"><h4>Submitted by</h4><dl>${R3('Name','name')}${R3('Academic Year','academic-year')}${R3('Examination Code','exam-code')}${R3('Roll No.','roll')}${R3('Registration No.','reg-no')}</dl></div></div>`,
+ 'minimal-experiment':`${WM}<div class="fr"></div><div class="strip"></div><div class="in">${MIN_TOP}
+  <div class="dept">Department of <span data-f="department"></span> &middot; Practical <span data-f="prac-year"></span></div><div class="ttl">Laboratory<br>Report</div>
+  <div class="en"><div class="no"><small>Experiment no.</small><span data-f="exp-no"></span></div></div>
+  <div class="nm"><small>Experiment name</small><span data-f="exp-name"></span></div>
+  <dl>${R3('Date of Experiment','exp-date')}${R3('Date of Submission','sub-date')}</dl>
+  <div class="bot"><h4>Submitted by</h4><dl>${R3('Student Name','name')}${R3('Class','academic-year')}${R3('Roll No.','roll')}${R3('Examination Code','exam-code')}${R3('Registration No.','reg-no')}${R3('Session','session')}</dl></div></div>`
+};
 const DEFTITLE='Practical Notebook';
 const insts=[];
-function mountCover(host,{anim=false,box=null}={}){
-  const el=document.createElement('div');el.className='cv'+(anim?' anim':'');el.innerHTML=COVER;host.appendChild(el);
-  $$('img',el).forEach(i=>i.addEventListener('error',()=>{i.style.visibility='hidden'}));
-  const inst={el,anim};insts.push(inst);return inst;
+let LOGO_URL='';
+function renderCover(inst,kind,tpl){
+  const el=inst.el;inst.sig=kind+tpl;
+  el.className='cv t-'+tpl+(kind==='experiment'?' k-exp':' k-nb')+(inst.anim?' anim':'');
+  const html=COVERS[tpl+'-'+kind];
+  el.innerHTML=html;
+  $$('img',el).forEach(i=>{i.addEventListener('error',()=>{i.style.visibility='hidden'});if(inst.print&&LOGO_URL)i.src=LOGO_URL});
+}
+function mountCover(host,{anim=false,fixed=false,print=false}={}){
+  const el=document.createElement('div');host.appendChild(el);
+  const inst={el,anim,fixed,print,sig:''};insts.push(inst);
+  renderCover(inst,'notebook','classic');
+  return inst;
 }
 function paint(inst,d){
-  $$('[data-f]',inst.el).forEach(n=>{n.textContent=n.dataset.f==='title'?((d.title||'').trim()||DEFTITLE):(d[n.dataset.f]||'').trim()});
+  const kind=inst.fixed?'notebook':(d.kind||'notebook'),tpl=inst.fixed?'classic':(d.tpl||'classic');
+  if(inst.sig!==kind+tpl)renderCover(inst,kind,tpl);
+  $$('[data-f]',inst.el).forEach(n=>{
+    const k=n.dataset.f,v=(d[k]||'').trim();
+    if(n.dataset.boxes){const m=+n.dataset.boxes;n.innerHTML=Array.from({length:m},(_,i)=>`<span>${esc(v[i]||'')}</span>`).join('');return}
+    if(k==='title'){const t=v||DEFTITLE;n.textContent=t;n.classList.toggle('long',t.length>20);return}
+    n.textContent=v;
+  });
 }
 function fit(box){
   const st=box.parentElement,w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;
@@ -357,15 +463,15 @@ function autoFit(box){new ResizeObserver(()=>fit(box)).observe(box.parentElement
 
 /* ================= STATE ================= */
 const KEY='coverpage.v3',OLD='practicalCovers.v2';
-const FIELDS=['department','course-title','course-code','session','name','academic-year','exam-code','class-roll','reg-no'];
-const DEF=()=>({...Object.fromEntries(FIELDS.map(f=>[f,''])),title:DEFTITLE});
+const FIELDS=['department','course-title','course-code','session','name','academic-year','exam-code','roll','reg-no','exp-no','exp-date','sub-date','exp-name','prac-year'];
+const DEF=()=>({...Object.fromEntries(FIELDS.map(f=>[f,''])),title:DEFTITLE,kind:'notebook',tpl:'classic'});
 let S={draft:DEF()},saveT;
 try{
   const v=JSON.parse(localStorage.getItem(KEY));
-  if(v&&v.draft){S.draft=Object.assign(DEF(),v.draft);S.created=!!v.created}
+  if(v&&v.draft){S.draft=Object.assign(DEF(),v.draft);S.created=!!v.created;if(v.draft['class-roll']&&!v.draft.roll)S.draft.roll=v.draft['class-roll'];delete S.draft['class-roll']}
   else{ // migrate: keep personal data, drop the old pre-filled values
     const o=JSON.parse(localStorage.getItem(OLD)),d=o&&o.draft;
-    if(d){FIELDS.forEach(f=>{if(d[f])S.draft[f]=d[f]});
+    if(d){FIELDS.forEach(f=>{if(d[f])S.draft[f]=d[f]});if(d['class-roll'])S.draft.roll=d['class-roll'];
       if(S.draft.department==='Mathematics')S.draft.department='';
       if(S.draft.session==='2023-24')S.draft.session='';
       if(S.draft['academic-year']==='Hons. 1st year')S.draft['academic-year']='';
@@ -378,17 +484,17 @@ function saving(){const s=$('#sv');$('#svt').textContent='Saving…';s.classList
 
 /* ================= COVER INSTANCES ================= */
 const prev=mountCover($('#pvBox'),{anim:true});
-const exp=mountCover($('#exportHost'));
-const hero=mountCover($('#heroBox'),{anim:true});
+const exp=mountCover($('#exportHost'),{print:true});
+const hero=mountCover($('#heroBox'),{anim:true,fixed:true});
 $('#heroBox').dataset.fill=1;
 const pvBox=$('#pvBox'),heroBox=$('#heroBox');
 autoFit(heroBox);new ResizeObserver(()=>fit(pvBox)).observe($('#pvs'));
 function repaint(){
   paint(prev,S.draft);paint(exp,S.draft);
 }
-function hl(key){$$('.hl',prev.el).forEach(n=>n.classList.remove('hl'));if(!key)return;const n=$(`[data-f="${key}"]`,prev.el);if(n)(n.closest('tr')||n).classList.add('hl')}
+function hl(key){$$('.hl',prev.el).forEach(n=>n.classList.remove('hl'));if(!key)return;const n=$(`[data-f="${key}"]`,prev.el);if(n)(n.closest('.r,.dr,.exn')||n).classList.add('hl')}
 
-paint(hero,{title:DEFTITLE,department:'Physics','course-title':'Mechanics & Waves','course-code':'212808',session:'2023-24',name:'Your Name','academic-year':'Hons. 1st year','exam-code':'2201','class-roll':'50','reg-no':'20230001'});
+paint(hero,{title:DEFTITLE,department:'Physics','course-title':'Mechanics & Waves','course-code':'212808',session:'2023-24',name:'Your Name','academic-year':'Hons. 1st year','exam-code':'2201',roll:'50','reg-no':'20230001'});
 
 /* ================= STEPS ================= */
 const ICON={
@@ -398,30 +504,48 @@ const ICON={
   brush:'<svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.6L20 9l-4.2 3.8L17 19l-5-3-5 3 1.2-6.2L4 9l5.6-.4z"/></svg>',
   check:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>'
 };
-const STEPS=[
+ICON.layout='<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M9 9h12"/></svg>';
+ICON.flask='<svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7.5 15h9"/></svg>';
+const LAYOUT_STEP={id:'layout',t:'Choose a layout',s:'Pick what you are making and how it should look.',ic:'layout',custom:'layout'};
+const F_YOU=(label)=>({id:'you',t:'About you',s:'Your name and the year you are in.',ic:'user',fields:[
+   {k:'name',l:'Full name',ph:'Your full name',full:1},
+   {k:'academic-year',l:label,ph:'e.g. Hons. 1st year',full:1}]});
+const F_IDS={id:'ids',t:'Your numbers',s:'Exam, roll and registration details.',ic:'hash',fields:[
+   {k:'exam-code',l:'Examination code',ph:'e.g. 2201',mode:'numeric'},
+   {k:'roll',l:'Roll no.',ph:'e.g. 50',mode:'numeric'},
+   {k:'reg-no',l:'Registration no.',ph:'e.g. 20230001',mode:'numeric',full:1}]};
+const REVIEW_STEP={id:'done',t:'Review & print',s:'One last look, then it is yours.',ic:'check',custom:'review'};
+const stepsFor=kind=>kind==='experiment'?[LAYOUT_STEP,
+ {id:'exp',t:'Experiment details',s:'Which experiment is this report for?',ic:'flask',fields:[
+   {k:'department',l:'Department',ph:'e.g. Physics',full:1,list:'depts'},
+   {k:'exp-no',l:'Experiment no.',ph:'e.g. 05'},
+   {k:'prac-year',l:'Practical year',ph:'e.g. 2026',mode:'numeric',max:4},
+   {k:'exp-date',l:'Date of experiment',ph:'dd-mm-yyyy'},
+   {k:'sub-date',l:'Date of submission',ph:'dd-mm-yyyy'},
+   {k:'session',l:'Session',ph:'e.g. 2023-24',full:1},
+   {k:'exp-name',l:'Experiment name',ph:'e.g. Determination of g using a simple pendulum',full:1,max:140}]},
+ F_YOU('Class'),F_IDS,REVIEW_STEP]
+:[LAYOUT_STEP,
  {id:'course',t:'Course details',s:'Which subject is this notebook for?',ic:'book',fields:[
    {k:'department',l:'Department',ph:'e.g. Physics',full:1,list:'depts'},
    {k:'course-title',l:'Course title',ph:'e.g. Electricity & Magnetism',full:1},
    {k:'course-code',l:'Course code',ph:'e.g. 212808',mode:'numeric'},
    {k:'session',l:'Session',ph:'e.g. 2023-24'}]},
- {id:'you',t:'About you',s:'Your name and the year you are in.',ic:'user',fields:[
-   {k:'name',l:'Full name',ph:'Your full name',full:1},
-   {k:'academic-year',l:'Academic year',ph:'e.g. Hons. 1st year',full:1}]},
- {id:'ids',t:'Your numbers',s:'Exam, class and registration details.',ic:'hash',fields:[
-   {k:'exam-code',l:'Examination code',ph:'e.g. 2201',mode:'numeric'},
-   {k:'class-roll',l:'Class roll no.',ph:'e.g. 50',mode:'numeric'},
-   {k:'reg-no',l:'Registration no.',ph:'e.g. 20230001',mode:'numeric',full:1}]},
+ F_YOU('Academic year'),F_IDS,
  {id:'style',t:'Cover title',s:'What should the cover say?',ic:'brush',custom:'style'},
- {id:'done',t:'Review & print',s:'One last look, then it is yours.',ic:'check',custom:'review'}
-];
-const LAST=STEPS.length-1;
-const REQ=[['name','Name'],['course-title','Course title'],['course-code','Course code'],['exam-code','Examination code'],['class-roll','Class roll no.'],['reg-no','Registration no.']];
-const SUMMARY=[['department','Department',0],['course-title','Course title',0],['course-code','Course code',0],['session','Session',0],['name','Name',1],['academic-year','Academic year',1],['exam-code','Exam code',2],['class-roll','Class roll',2],['reg-no','Registration no.',2]];
+ REVIEW_STEP];
+let STEPS=stepsFor(S.draft.kind),LAST=STEPS.length-1;
+const req=()=>S.draft.kind==='experiment'
+  ?[['name','Name'],['exp-no','Experiment no.'],['exp-name','Experiment name'],['exam-code','Examination code'],['roll','Roll no.'],['reg-no','Registration no.']]
+  :[['name','Name'],['course-title','Course title'],['course-code','Course code'],['exam-code','Examination code'],['roll','Roll no.'],['reg-no','Registration no.']];
+const summary=()=>S.draft.kind==='experiment'
+  ?[['department','Department'],['exp-no','Experiment no.'],['exp-name','Experiment name'],['exp-date','Experiment date'],['sub-date','Submission date'],['prac-year','Practical year'],['session','Session'],['name','Name'],['academic-year','Class'],['exam-code','Exam code'],['roll','Roll no.'],['reg-no','Registration no.']]
+  :[['department','Department'],['course-title','Course title'],['course-code','Course code'],['session','Session'],['name','Name'],['academic-year','Academic year'],['exam-code','Exam code'],['roll','Roll no.'],['reg-no','Registration no.']];
 const stepOf=k=>{const i=STEPS.findIndex(s=>s.fields&&s.fields.some(f=>f.k===k));return i<0?0:i};
-const missing=()=>REQ.filter(r=>!(S.draft[r[0]]||'').trim());
+const missing=()=>req().filter(r=>!(S.draft[r[0]]||'').trim());
 let cur=0,busy=false,ack=false;
 
-const fieldHTML=(f,i)=>`<div class="fld${f.full?' full':''}" style="--i:${i}"><label for="f-${f.k}">${f.l}</label><input class="inp" id="f-${f.k}" data-k="${f.k}" type="text" placeholder="${esc(f.ph||'')}" autocomplete="off" maxlength="70"${f.mode?` inputmode="${f.mode}"`:''}${f.list?` list="${f.list}"`:''}></div>`;
+const fieldHTML=(f,i)=>`<div class="fld${f.full?' full':''}" style="--i:${i}"><label for="f-${f.k}">${f.l}</label><input class="inp" id="f-${f.k}" data-k="${f.k}" type="text" placeholder="${esc(f.ph||'')}" autocomplete="off" maxlength="${f.max||70}"${f.mode?` inputmode="${f.mode}"`:''}${f.list?` list="${f.list}"`:''}></div>`;
 function styleHTML(){
   return `<div class="fld full" style="--i:0"><label for="f-title">Cover title</label><input class="inp" id="f-title" data-k="title" type="text" maxlength="40" placeholder="Practical Notebook" autocomplete="off"></div>`;
 }
@@ -429,12 +553,25 @@ function reviewHTML(){
   const m=missing();
   const top=m.length?`<div class="warnb" id="warn"><div><b>${m.length} detail${m.length>1?'s are':' is'} still empty</b>They will show as blank lines. Tap one to fill it in.<div class="chips">${m.map(r=>`<button type="button" class="cp" data-go="${stepOf(r[0])}" data-fk="${r[0]}">${r[1]}</button>`).join('')}</div></div></div>`
     :`<div class="okb">${ICON.check}Everything is filled in. Your cover is ready.</div>`;
-  return top+`<div class="sumg">${SUMMARY.map(([k,l,s],i)=>{const v=(S.draft[k]||'').trim();return `<button type="button" class="${v?'':'miss'}" data-go="${s}" data-fk="${k}" style="--i:${i}"><small>${l}</small><span>${v?esc(v):'Not filled'}</span></button>`}).join('')}</div>`;
+  return top+`<div class="sumg">${summary().map(([k,l],i)=>{const v=(S.draft[k]||'').trim();return `<button type="button" class="${v?'':'miss'}" data-go="${stepOf(k)}" data-fk="${k}" style="--i:${i}"><small>${l}</small><span>${v?esc(v):'Not filled'}</span></button>`}).join('')}</div>`;
+}
+const SVG={
+ nb:'<svg viewBox="0 0 46 58"><path d="M8 6h28a3 3 0 0 1 3 3v43H11a3 3 0 0 1-3-3z"/><path d="M8 49a3 3 0 0 1 3-3h28M16 16h16M16 23h10"/></svg>',
+ ex:'<svg viewBox="0 0 46 58"><rect x="7" y="5" width="32" height="48" rx="3"/><path d="M14 15h18M14 22h18M14 29h12"/><circle cx="31" cy="42" r="5"/></svg>',
+ cl:'<svg viewBox="0 0 46 58"><rect x="5" y="4" width="36" height="50" rx="1"/><rect x="8" y="7" width="30" height="44" rx="1"/><circle cx="23" cy="16" r="4"/><path d="M14 26h18M14 33h18M14 40h18" stroke-dasharray="1.5 2.5"/></svg>',
+ mn:'<svg viewBox="0 0 46 58"><rect x="5" y="4" width="36" height="50" rx="1"/><path d="M5 4h6v50H5z" fill="currentColor" style="fill:currentColor;opacity:.25"/><path d="M17 14h16M17 20h10M17 32h20M17 38h20M17 44h20"/></svg>'
+};
+function layoutHTML(){
+  const d=S.draft;
+  const opt=(g,v,t,s,ic)=>`<button type="button" class="opt" data-opt="${g}" data-val="${v}" aria-pressed="${d[g]===v}">${SVG[ic]}<b>${t}</b><span>${s}</span></button>`;
+  return `<div class="fld full" style="--i:0"><label>What are you making?</label><div class="opts">${opt('kind','notebook','Notebook cover','Front cover for a whole practical notebook','nb')}${opt('kind','experiment','Experiment cover','Report cover, one for each experiment','ex')}</div></div>
+  <div class="fld full" style="--i:1"><label>Layout</label><div class="opts">${opt('tpl','classic','Classic','Framed border with dotted lines','cl')}${opt('tpl','minimal','Minimal','Side strip with clean rows','mn')}</div></div>`;
 }
 function panelHTML(i){
   const st=STEPS[i];
   const head=`<div class="sh1"><div class="t">${ICON[st.ic]}</div><div><small>Step ${i+1} of ${STEPS.length}</small><h2 id="mTitle">${st.t}</h2><p>${st.s}</p></div></div>`;
   if(st.custom==='style')return head+`<div class="fgrid">${styleHTML()}</div>`;
+  if(st.custom==='layout')return head+layoutHTML();
   if(st.custom==='review')return head+reviewHTML();
   return head+`<div class="fgrid">${st.fields.map(fieldHTML).join('')}</div>`;
 }
@@ -451,12 +588,22 @@ function bind(){
     inp.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();
       const all=$$('input.inp',p),i=all.indexOf(inp);if(i<all.length-1)all[i+1].focus();else next()});
   });
+  $$('[data-opt]',p).forEach(b=>b.onclick=()=>{
+    const g=b.dataset.opt;if(S.draft[g]===b.dataset.val)return;
+    S.draft[g]=b.dataset.val;ack=false;
+    if(g==='kind'){STEPS=stepsFor(S.draft.kind);LAST=STEPS.length-1;buildProg()}
+    $$('[data-opt]',p).forEach(x=>x.setAttribute('aria-pressed',S.draft[x.dataset.opt]===x.dataset.val));
+    repaint();saving();chrome();
+  });
   $$('[data-go]',p).forEach(b=>b.onclick=()=>{const fk=b.dataset.fk;go(+b.dataset.go).then(()=>{const i=$('#f-'+fk);if(i)i.focus()})});
 }
 
 /* progress + footer */
-$('#prog').innerHTML=STEPS.map((s,i)=>`<button type="button" role="tab" aria-label="Step ${i+1}: ${s.t}" data-i="${i}"><i></i></button>`).join('');
-$$('#prog button').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+function buildProg(){
+  $('#prog').innerHTML=STEPS.map((s,i)=>`<button type="button" role="tab" aria-label="Step ${i+1}: ${s.t}" data-i="${i}"><i></i></button>`).join('');
+  $$('#prog button').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+}
+buildProg();
 const nextLabel=()=>cur<LAST?'Continue <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
   :`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg>${missing().length&&ack?'Create anyway':'Create cover'}`;
 function updateNext(){const n=$('#next');if(!n.disabled)n.innerHTML=nextLabel()}
@@ -486,10 +633,11 @@ function guarded(run){
 const mc=$('#mc'),res=$('#res');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 // logo as data URL so the printed copy never depends on a late network fetch
-fetch('logo.png').then(r=>r.blob()).then(b=>new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(b)})).then(u=>$$('img',exp.el).forEach(i=>i.src=u)).catch(()=>{});
+fetch('logo.png').then(r=>r.blob()).then(b=>new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(b)})).then(u=>{LOGO_URL=u;$$('img',exp.el).forEach(i=>i.src=u)}).catch(()=>{});
 function fileName(){
   const clean=v=>(v||'').trim().replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim();
   const dept=clean(S.draft.department),who=clean(S.draft.name);
+  if(S.draft.kind==='experiment'){const n=clean(S.draft['exp-no']);return (dept?dept+' lab report':'Lab report')+(n?' experiment '+n:'')+(who?' for '+who:'')}
   // e.g. "Physics practical cover for Ayaan"
   return (dept?dept+' practical cover':'Practical cover')+(who?' for '+who:'');
 }
