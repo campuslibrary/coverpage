@@ -623,7 +623,7 @@ const DEF=()=>({...Object.fromEntries(FIELDS.map(f=>[f,''])),title:'',kind:'note
 let S={draft:DEF(),sv:2},saveT;
 try{
   const v=JSON.parse(localStorage.getItem(KEY));
-  if(v&&v.draft){S.draft=Object.assign(DEF(),v.draft);S.created=!!v.created;if(v.lang==='en'||v.lang==='bn')S.lang=v.lang;if(Number.isInteger(v.step)&&v.sv===2)S.step=v.step;if(v.draft['class-roll']&&!v.draft.roll)S.draft.roll=v.draft['class-roll'];delete S.draft['class-roll']}
+  if(v&&v.draft){S.draft=Object.assign(DEF(),v.draft);S.created=!!v.created;S.slots=(v.slots&&typeof v.slots==='object')?v.slots:null;if(v.lang==='en'||v.lang==='bn')S.lang=v.lang;if(Number.isInteger(v.step)&&v.sv===2)S.step=v.step;if(v.draft['class-roll']&&!v.draft.roll)S.draft.roll=v.draft['class-roll'];delete S.draft['class-roll']}
   else{ // migrate: keep personal data, drop the old pre-filled values
     const o=JSON.parse(localStorage.getItem(OLD)),d=o&&o.draft;
     if(d){FIELDS.forEach(f=>{if(d[f])S.draft[f]=d[f]});if(d['class-roll'])S.draft.roll=d['class-roll'];
@@ -634,7 +634,15 @@ try{
   }
 }catch(e){}
 if(S.lang==='en'||S.lang==='bn')LANG=S.lang;
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}}
+/* Progress is stored separately for every language x cover type x style, so each combination keeps its own answers.
+   S.draft is the live copy of the active combination; S.slots holds all of them. */
+function fieldsOf(d){const o={};FIELDS.concat('title').forEach(f=>{o[f]=typeof(d||{})[f]==='string'?d[f]:''});return o}
+function slotKey(){return LANG+'|'+S.draft.kind+'|'+S.draft.tpl}
+function stash(){if(!S.slots)S.slots={};S.slots[slotKey()]=fieldsOf(S.draft)}
+function loadSlot(){Object.assign(S.draft,fieldsOf((S.slots||{})[slotKey()]))}
+if(!S.slots){S.slots={};stash()} // first run after this update: existing answers stay with the combination they were saved under
+else loadSlot();
+function persist(){try{stash();localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2800)}
 function saving(){clearTimeout(saveT);saveT=setTimeout(persist,400)}
 
@@ -786,7 +794,7 @@ function bind(){
     paint(mountCover(box),{...SAMPLE(),kind:S.draft.kind,tpl:t.dataset.tpl});autoFit(box)});
   $$('[data-opt]',p).forEach(b=>b.onclick=()=>{
     const g=b.dataset.opt;if(S.draft[g]===b.dataset.val)return;
-    S.draft[g]=b.dataset.val;ack=false;
+    stash();S.draft[g]=b.dataset.val;loadSlot();ack=false; // save this combination, then load the new one's own answers
     if(g==='kind'){STEPS=stepsFor(S.draft.kind);LAST=STEPS.length-1;buildProg()}
     $$('[data-opt]',p).forEach(x=>x.setAttribute('aria-pressed',S.draft[x.dataset.opt]===x.dataset.val));
     repaint();saving();chrome();
@@ -837,7 +845,7 @@ function applyI18n(root=document){
 function setLang(l){
   if(l!=='en'&&l!=='bn')return;
   S.lang=l;persist();if(LANG===l)return;
-  LANG=l;bnDismissed=false;
+  LANG=l;loadSlot();bnDismissed=false; // persist() above saved the old language's answers; load this language's own
   applyI18n();
   STEPS=stepsFor(S.draft.kind);LAST=STEPS.length-1;buildProg();
   repaint();
