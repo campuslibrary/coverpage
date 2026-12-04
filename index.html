@@ -24,12 +24,13 @@
   --font:'Nunito',ui-rounded,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
   --serif:'Nunito',ui-rounded,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body.lock{overflow:hidden}
 button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
+button{cursor:pointer;-webkit-touch-callout:none}
+a,button{-webkit-user-drag:none}
 a{color:inherit}
 :focus-visible{outline:3px solid rgba(234,88,12,.45);outline-offset:2px}
 .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
@@ -113,8 +114,12 @@ a{color:inherit}
 .t-classic .orn{display:flex;align-items:center;gap:3mm;margin:4mm 0 0;width:80mm}
 .t-classic .orn i{flex:1;height:.3mm;background:var(--ac)}
 .t-classic .orn b{width:2.2mm;height:2.2mm;background:var(--ac);transform:rotate(45deg)}
-.t-classic .mid{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.t-classic .mid{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center}
+.t-classic .tb{width:100%;display:flex;flex-direction:column;align-items:center;margin-top:6mm}
+.t-classic .cr{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;justify-content:center;padding:4mm 0}
+.t-classic .cr>.rows{margin-top:0}
 .t-classic .ell{border:.5mm solid var(--ac);border-radius:50%/50%;padding:2.2mm 16mm;font-size:19pt;font-weight:800;color:var(--ac);letter-spacing:1px;text-transform:uppercase;text-align:center}
+.t-classic .ttl,.t-classic .lab{color:var(--ac)}
 .t-classic .ttl{font-size:34pt;font-weight:900;letter-spacing:2px;text-transform:uppercase;margin-top:7mm;text-align:center;line-height:1.1;overflow-wrap:anywhere}
 .t-classic .ttl.long{font-size:25pt}
 .t-classic .rows{width:100%;margin-top:5mm}
@@ -129,18 +134,12 @@ a{color:inherit}
 .t-classic .yr{display:inline-flex;margin-left:3mm;vertical-align:middle;border:.4mm solid var(--ac)}
 .t-classic .yr span{width:10mm;height:10mm;display:grid;place-items:center;font-size:16pt;font-weight:800;color:var(--ac);border-left:.4mm solid var(--ac)}
 .t-classic .yr span:first-child{border-left:0}
-.t-classic .lab{font-size:34pt;font-weight:900;color:var(--ac);letter-spacing:1px;margin-top:5mm;line-height:1.05;text-align:center}
+.t-classic .lab{font-size:34pt;font-weight:900;letter-spacing:2px;text-transform:uppercase;margin-top:7mm;line-height:1.1;text-align:center}
 .t-classic .prac{font-size:17pt;font-weight:800;margin-top:4mm;display:flex;align-items:center;justify-content:center}
 .t-classic .exn{width:100%;display:flex;font-size:14.5pt;font-weight:700;margin-top:5mm}
 .t-classic .exn .l{width:50mm;flex:none;line-height:11mm}
 .t-classic .exn .c{width:6mm;flex:none;line-height:11mm}
-.t-classic .exn .v{flex:1;min-width:0;line-height:11mm;min-height:33mm;overflow-wrap:anywhere;background:radial-gradient(circle at .6mm 10.7mm,#222 .16mm,transparent .21mm) 0 0/1.3mm 11mm}
-.k-exp.t-classic .in{padding-top:6mm}
-.k-exp.t-classic .logo{width:23mm}
-.k-exp.t-classic .col{font-size:26pt}
-.k-exp.t-classic .loc{font-size:12pt}
-.k-exp.t-classic .ell{font-size:17pt;padding:1.8mm 14mm}
-.k-exp.t-classic .rows{margin-top:6mm}
+.t-classic .exn .v{flex:1;min-width:0;line-height:11mm;min-height:22mm;overflow-wrap:anywhere;background:radial-gradient(circle at .6mm 10.7mm,#222 .16mm,transparent .21mm) 0 0/1.3mm 11mm}
 
 /* ===== Minimal ===== */
 .t-minimal{--ac:#14532d;--ac2:#16a34a}
@@ -230,6 +229,14 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:44px;background
 .opt span{font-size:12.5px;color:var(--mute);font-weight:500;line-height:1.35}
 .opt[aria-pressed=true]{border-color:var(--a1);background:#fff7ed;box-shadow:0 0 0 4px rgba(234,88,12,.12)}
 .opt[aria-pressed=true] svg{stroke:var(--a1)}
+.opts.looks{grid-template-columns:repeat(2,minmax(0,210px));justify-content:center}
+.opt.look{align-items:stretch;padding:10px 10px 12px}
+.opt.look b{text-align:center;font-size:14px}
+.thumb{position:relative;width:100%;aspect-ratio:1/1.4142;overflow:hidden;border-radius:4px;background:#fff;box-shadow:0 0 0 1px rgba(28,20,16,.1),0 12px 22px -14px rgba(90,40,10,.45);margin-bottom:8px;pointer-events:none}
+.thumb .cvbox{position:absolute;left:0;top:0}
+#heroSheet .cvbox{position:absolute;left:0;top:0;opacity:0;transform:translateX(16px) scale(.985);transition:opacity .9s ease,transform 1.2s var(--ease)}
+#heroSheet .cvbox.on{opacity:1;transform:none}
+#heroSheet .cvbox.out{transform:translateX(-16px) scale(.985)}
 .warnb{display:flex;gap:12px;padding:14px 16px;border-radius:16px;background:#fff7ed;border:1px solid #fed7aa;margin-bottom:16px;color:#9a3412;font-size:13.5px}
 .warnb.shake{animation:shake .5s}
 .warnb b{display:block;margin-bottom:6px;color:#7c2d12}
@@ -275,11 +282,12 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:44px;background
 .hold{display:flex;align-items:center;gap:6px;background:#f8eee4;border:0;border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:700;color:var(--ink2);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:background .25s,color .25s,transform .35s var(--spring)}
 .hold svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .ml.peek .hold{background:var(--ink);color:#fff;transform:scale(.96)}
-.mbw{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;transition:min-height .5s var(--ease)}
-.ml.peek .mbw{min-height:min(430px,calc(100dvh - 230px))}
+.ml{position:relative}
+.mh{position:relative;z-index:3}
+.mbw{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
 .mbw .mb{transition:opacity .45s var(--ease),transform .55s var(--ease),filter .45s}
 .ml.peek .mb{opacity:0;transform:scale(.96);filter:blur(6px);pointer-events:none}
-.pvl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(1.05);pointer-events:none;transition:opacity .45s var(--ease),transform .6s var(--ease);background:radial-gradient(120% 80% at 80% 0%,#ffe8d1 0%,transparent 60%),#fff4e8;border-radius:20px}
+.pvl{position:absolute;left:0;right:0;bottom:0;top:0;z-index:2;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(1.03);pointer-events:none;transition:opacity .4s var(--ease),transform .55s var(--ease);background:radial-gradient(120% 80% at 80% 0%,#ffe8d1 0%,transparent 60%),#fff4e8}
 .ml.peek .pvl{opacity:1;transform:none}
 .pvs{position:absolute;inset:12px}
 .pvs .cvbox{position:absolute;left:50%;top:50%;translate:-50% -50%;border-radius:4px;box-shadow:0 24px 44px -18px rgba(90,40,10,.45),0 0 0 1px rgba(28,20,16,.08);background:#fff}
@@ -343,7 +351,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:44px;background
       <div class="stage" id="stage" aria-hidden="true">
         <div class="stack" id="stack">
           <div class="sh b2"></div><div class="sh b3"></div>
-          <div class="sh fr" id="heroSheet"><div class="cvbox" id="heroBox"></div></div>
+          <div class="sh fr" id="heroSheet"></div>
         </div>
       </div>
     </div>
@@ -364,12 +372,13 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:44px;background
         </div>
       </div>
       <div class="prog" id="prog" role="tablist" aria-label="Steps"></div>
-      <div class="mbw"><div class="mb"><div id="panel"></div></div><div class="pvl" aria-hidden="true"><div class="pvs" id="pvs"><div class="cvbox" id="pvBox"></div></div></div></div>
+      <div class="mbw"><div class="mb"><div id="panel"></div></div></div>
       <div class="mf">
         <button class="btn" id="back" type="button">← Back</button>
         <span class="sp"></span>
                 <button class="btn pri" id="next" type="button">Continue</button>
       </div>
+      <div class="pvl" aria-hidden="true"><div class="pvs" id="pvs"><div class="cvbox" id="pvBox"></div></div></div>
     </div>
     <section class="res" id="res" aria-live="polite">
       <button class="x rx" id="rclose" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -407,15 +416,15 @@ const MIN_TOP=`<div class="top"><img src="logo.png" alt="Institution logo"><div>
 const COVERS={
  'classic-notebook':`${WM}<div class="f1"></div><div class="f2"></div><div class="in">
   ${CLS_HEAD(1)}
-  <div class="mid"><div class="ell">Department of <span data-f="department"></span></div><div class="ttl" data-f="title"></div>
-   <div class="rows">${R1('Course Title','course-title')}${R1('Course Code','course-code')}${R1('Session','session')}</div></div>
+  <div class="mid"><div class="tb"><div class="ell">Department of <span data-f="department"></span></div><div class="ttl" data-f="title"></div></div>
+   <div class="cr"><div class="rows">${R1('Course Title','course-title')}${R1('Course Code','course-code')}${R1('Session','session')}</div></div></div>
   <div class="sb"><div class="sub">Submitted by</div><div class="rows">${R1('Name','name')}${R1('Academic Year','academic-year')}${R1('Examination Code','exam-code')}${R1('Roll No.','roll')}${R1('Registration No.','reg-no')}</div></div></div>`,
  'classic-experiment':`${WM}<div class="f1"></div><div class="f2"></div><div class="in">
-  ${CLS_HEAD(0)}
-  <div class="mid"><div class="ell">Department of <span data-f="department"></span></div><div class="lab">LABORATORY REPORT</div>
-   <div class="prac">Practical Examination &ndash; <span class="yr" data-f="prac-year" data-boxes="4"></span></div>
-   <div class="rows">${R1('Experiment No.','exp-no')}${R1('Date of Experiment','exp-date')}${R1('Date of Submission','sub-date')}</div>
-   <div class="exn"><span class="l">Experiment Name</span><span class="c">:</span><span class="v" data-f="exp-name"></span></div></div>
+  ${CLS_HEAD(1)}
+  <div class="mid"><div class="tb"><div class="ell">Department of <span data-f="department"></span></div><div class="lab">LABORATORY REPORT</div>
+   <div class="prac">Practical Examination &ndash; <span class="yr" data-f="prac-year" data-boxes="4"></span></div></div>
+   <div class="cr"><div class="rows">${R1('Experiment No.','exp-no')}${R1('Date of Experiment','exp-date')}${R1('Date of Submission','sub-date')}</div>
+   <div class="exn"><span class="l">Experiment Name</span><span class="c">:</span><span class="v" data-f="exp-name"></span></div></div></div>
   <div class="sb"><div class="sub">Submitted by</div><div class="rows">${R1('Student Name','name')}${R1('Class','academic-year')}${R1('Roll No.','roll')}${R1('Examination Code','exam-code')}${R1('Registration No.','reg-no')}${R1('Session','session')}</div></div></div>`,
  'minimal-notebook':`${WM}<div class="fr"></div><div class="strip"></div><div class="in">${MIN_TOP}
   <div class="dept">Department of <span data-f="department"></span></div><div class="ttl" data-f="title"></div>
@@ -485,16 +494,21 @@ function saving(){const s=$('#sv');$('#svt').textContent='Saving…';s.classList
 /* ================= COVER INSTANCES ================= */
 const prev=mountCover($('#pvBox'),{anim:true});
 const exp=mountCover($('#exportHost'),{print:true});
-const hero=mountCover($('#heroBox'),{anim:true,fixed:true});
-$('#heroBox').dataset.fill=1;
-const pvBox=$('#pvBox'),heroBox=$('#heroBox');
-autoFit(heroBox);new ResizeObserver(()=>fit(pvBox)).observe($('#pvs'));
+const SAMPLE={title:DEFTITLE,department:'Physics','course-title':'Electricity & Magnetism','course-code':'212808',session:'2023-24',name:'Your Name','academic-year':'Hons. 3rd year','exam-code':'2201',roll:'50','reg-no':'20230001','exp-no':'05','exp-date':'09-09-2026','sub-date':'20-11-2026','exp-name':'Determination of g using a simple pendulum','prac-year':'2026'};
+const pvBox=$('#pvBox');
+new ResizeObserver(()=>fit(pvBox)).observe($('#pvs'));
+/* landing: slideshow of all four covers */
+const heroBoxes=[['classic','notebook'],['minimal','notebook'],['classic','experiment'],['minimal','experiment']].map(([tpl,kind])=>{
+  const box=document.createElement('div');box.className='cvbox';box.dataset.fill=1;$('#heroSheet').appendChild(box);
+  paint(mountCover(box,{anim:true}),{...SAMPLE,kind,tpl});autoFit(box);return box});
+(function(){let i=0;heroBoxes[0].classList.add('on');if(RM)return;
+  setInterval(()=>{if(document.hidden)return;const a=heroBoxes[i];i=(i+1)%heroBoxes.length;const b=heroBoxes[i];
+    a.classList.remove('on');a.classList.add('out');b.classList.remove('out');b.classList.add('on');setTimeout(()=>a.classList.remove('out'),1300)},3600)})();
 function repaint(){
   paint(prev,S.draft);paint(exp,S.draft);
 }
 function hl(key){$$('.hl',prev.el).forEach(n=>n.classList.remove('hl'));if(!key)return;const n=$(`[data-f="${key}"]`,prev.el);if(n)(n.closest('.r,.dr,.exn')||n).classList.add('hl')}
 
-paint(hero,{title:DEFTITLE,department:'Physics','course-title':'Mechanics & Waves','course-code':'212808',session:'2023-24',name:'Your Name','academic-year':'Hons. 1st year','exam-code':'2201',roll:'50','reg-no':'20230001'});
 
 /* ================= STEPS ================= */
 const ICON={
@@ -506,7 +520,8 @@ const ICON={
 };
 ICON.layout='<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M9 9h12"/></svg>';
 ICON.flask='<svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7.5 15h9"/></svg>';
-const LAYOUT_STEP={id:'layout',t:'Choose a layout',s:'Pick what you are making and how it should look.',ic:'layout',custom:'layout'};
+const TYPE_STEP={id:'type',t:'What are you making?',s:'Choose the kind of cover first.',ic:'layout',custom:'type'};
+const LOOK_STEP={id:'look',t:'Pick a style',s:'Tap the cover you like best.',ic:'brush',custom:'look'};
 const F_YOU=(label)=>({id:'you',t:'About you',s:'Your name and the year you are in.',ic:'user',fields:[
    {k:'name',l:'Full name',ph:'Your full name',full:1},
    {k:'academic-year',l:label,ph:'e.g. Hons. 1st year',full:1}]});
@@ -515,7 +530,7 @@ const F_IDS={id:'ids',t:'Your numbers',s:'Exam, roll and registration details.',
    {k:'roll',l:'Roll no.',ph:'e.g. 50',mode:'numeric'},
    {k:'reg-no',l:'Registration no.',ph:'e.g. 20230001',mode:'numeric',full:1}]};
 const REVIEW_STEP={id:'done',t:'Review & print',s:'One last look, then it is yours.',ic:'check',custom:'review'};
-const stepsFor=kind=>kind==='experiment'?[LAYOUT_STEP,
+const stepsFor=kind=>kind==='experiment'?[TYPE_STEP,LOOK_STEP,
  {id:'exp',t:'Experiment details',s:'Which experiment is this report for?',ic:'flask',fields:[
    {k:'department',l:'Department',ph:'e.g. Physics',full:1,list:'depts'},
    {k:'exp-no',l:'Experiment no.',ph:'e.g. 05'},
@@ -523,9 +538,9 @@ const stepsFor=kind=>kind==='experiment'?[LAYOUT_STEP,
    {k:'exp-date',l:'Date of experiment',ph:'dd-mm-yyyy'},
    {k:'sub-date',l:'Date of submission',ph:'dd-mm-yyyy'},
    {k:'session',l:'Session',ph:'e.g. 2023-24',full:1},
-   {k:'exp-name',l:'Experiment name',ph:'e.g. Determination of g using a simple pendulum',full:1,max:140}]},
+   {k:'exp-name',l:'Experiment name',ph:'e.g. Determination of g using a simple pendulum',full:1,max:110}]},
  F_YOU('Class'),F_IDS,REVIEW_STEP]
-:[LAYOUT_STEP,
+:[TYPE_STEP,LOOK_STEP,
  {id:'course',t:'Course details',s:'Which subject is this notebook for?',ic:'book',fields:[
    {k:'department',l:'Department',ph:'e.g. Physics',full:1,list:'depts'},
    {k:'course-title',l:'Course title',ph:'e.g. Electricity & Magnetism',full:1},
@@ -561,17 +576,22 @@ const SVG={
  cl:'<svg viewBox="0 0 46 58"><rect x="5" y="4" width="36" height="50" rx="1"/><rect x="8" y="7" width="30" height="44" rx="1"/><circle cx="23" cy="16" r="4"/><path d="M14 26h18M14 33h18M14 40h18" stroke-dasharray="1.5 2.5"/></svg>',
  mn:'<svg viewBox="0 0 46 58"><rect x="5" y="4" width="36" height="50" rx="1"/><path d="M5 4h6v50H5z" fill="currentColor" style="fill:currentColor;opacity:.25"/><path d="M17 14h16M17 20h10M17 32h20M17 38h20M17 44h20"/></svg>'
 };
-function layoutHTML(){
+function typeHTML(){
   const d=S.draft;
-  const opt=(g,v,t,s,ic)=>`<button type="button" class="opt" data-opt="${g}" data-val="${v}" aria-pressed="${d[g]===v}">${SVG[ic]}<b>${t}</b><span>${s}</span></button>`;
-  return `<div class="fld full" style="--i:0"><label>What are you making?</label><div class="opts">${opt('kind','notebook','Notebook cover','Front cover for a whole practical notebook','nb')}${opt('kind','experiment','Experiment cover','Report cover, one for each experiment','ex')}</div></div>
-  <div class="fld full" style="--i:1"><label>Layout</label><div class="opts">${opt('tpl','classic','Classic','Framed border with dotted lines','cl')}${opt('tpl','minimal','Minimal','Side strip with clean rows','mn')}</div></div>`;
+  const opt=(v,t,x,ic)=>`<button type="button" class="opt" data-opt="kind" data-val="${v}" aria-pressed="${d.kind===v}">${SVG[ic]}<b>${t}</b><span>${x}</span></button>`;
+  return `<div class="fld full" style="--i:0"><div class="opts">${opt('notebook','Practical cover','Front cover for the whole practical notebook','nb')}${opt('experiment','Experiment cover','Report cover, one for each experiment','ex')}</div></div>`;
+}
+function lookHTML(){
+  const d=S.draft;
+  const card=(v,t)=>`<button type="button" class="opt look" data-opt="tpl" data-val="${v}" aria-pressed="${d.tpl===v}" aria-label="${t} style"><div class="thumb" data-tpl="${v}"></div><b>${t}</b></button>`;
+  return `<div class="fld full" style="--i:0"><div class="opts looks">${card('classic','Classic')}${card('minimal','Minimal')}</div></div>`;
 }
 function panelHTML(i){
   const st=STEPS[i];
   const head=`<div class="sh1"><div class="t">${ICON[st.ic]}</div><div><small>Step ${i+1} of ${STEPS.length}</small><h2 id="mTitle">${st.t}</h2><p>${st.s}</p></div></div>`;
   if(st.custom==='style')return head+`<div class="fgrid">${styleHTML()}</div>`;
-  if(st.custom==='layout')return head+layoutHTML();
+  if(st.custom==='type')return head+typeHTML();
+  if(st.custom==='look')return head+lookHTML();
   if(st.custom==='review')return head+reviewHTML();
   return head+`<div class="fgrid">${st.fields.map(fieldHTML).join('')}</div>`;
 }
@@ -588,6 +608,8 @@ function bind(){
     inp.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();
       const all=$$('input.inp',p),i=all.indexOf(inp);if(i<all.length-1)all[i+1].focus();else next()});
   });
+  $$('.thumb',p).forEach(t=>{const box=document.createElement('div');box.className='cvbox';box.dataset.fill=1;t.appendChild(box);
+    paint(mountCover(box),{...SAMPLE,kind:S.draft.kind,tpl:t.dataset.tpl});autoFit(box)});
   $$('[data-opt]',p).forEach(b=>b.onclick=()=>{
     const g=b.dataset.opt;if(S.draft[g]===b.dataset.val)return;
     S.draft[g]=b.dataset.val;ack=false;
@@ -694,7 +716,7 @@ function burst(el){
 /* ================= MODAL ================= */
 (function(){
   const h=$('#hold'),ml=$('.ml');let on=false;
-  const set=v=>{if(on===v)return;on=v;ml.classList.toggle('peek',v);if(v){fit(pvBox);hl(null)}};
+  const set=v=>{if(on===v)return;on=v;if(v){const mh=$('.mh'),pv=$('.pvl');pv.style.top=(mh.offsetTop+mh.offsetHeight+4)+'px'}ml.classList.toggle('peek',v);if(v){fit(pvBox);hl(null)}};
   h.addEventListener('pointerdown',e=>{e.preventDefault();try{h.setPointerCapture(e.pointerId)}catch(_){}set(true)});
   ['pointerup','pointercancel','lostpointercapture'].forEach(t=>h.addEventListener(t,()=>set(false)));
   h.addEventListener('contextmenu',e=>e.preventDefault());
