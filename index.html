@@ -552,8 +552,9 @@ function buildCover(tpl,kind){
  if(tpl==='classic'&&kind==='notebook')
   return `${WM}<div class="f1"></div><div class="f2"></div><div class="in">
   ${CLS_HEAD(1)}
-  <div class="mid"><div class="tb"><div class="ell">${dp}<span data-f="department"></span></div><div class="ttl" data-f="title"></div></div>
-   <div class="cr"><div class="rows">${R1(t('lbl_pracExamYear'),'prac-year')}${R1(t('lbl_courseTitle'),'course-title')}${R1(t('lbl_courseCode'),'course-code')}${R1(t('lbl_session'),'session')}</div></div></div>
+  <div class="mid"><div class="tb"><div class="ell">${dp}<span data-f="department"></span></div><div class="ttl" data-f="title"></div>
+   <div class="prac">${t('practicalExam')} &ndash; <span class="yr" data-f="prac-year" data-boxes="4"></span></div></div>
+   <div class="cr"><div class="rows">${R1(t('lbl_courseTitle'),'course-title')}${R1(t('lbl_courseCode'),'course-code')}${R1(t('lbl_session'),'session')}</div></div></div>
   <div class="sb"><div class="sub">${t('submittedBy')}</div><div class="rows">${R1(t('lbl_name'),'name')}${R1(t('lbl_academicYear'),'academic-year')}${R1(t('lbl_examCode'),'exam-code')}${R1(t('lbl_roll'),'roll')}${R1(t('lbl_regNo'),'reg-no')}</div></div></div>`;
  if(tpl==='classic'&&kind==='experiment')
   return `${WM}<div class="f1"></div><div class="f2"></div><div class="in">
