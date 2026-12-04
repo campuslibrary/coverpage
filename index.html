@@ -56,6 +56,7 @@ a{color:inherit}
 @keyframes draw{from{stroke-dasharray:1;stroke-dashoffset:1}99%{stroke-dasharray:1;stroke-dashoffset:0}to{stroke-dasharray:none;stroke-dashoffset:0}}
 @keyframes fade{from{opacity:0}}
 @keyframes spin{to{transform:rotate(360deg)}}
+@keyframes nudge{20%,60%{transform:translateX(-3px)}40%,80%{transform:translateX(3px)}}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 @keyframes pop{0%{transform:scale(.5);opacity:0}45%{transform:scale(1.1,.93);opacity:1}70%{transform:scale(.97,1.04)}88%{transform:scale(1.01,.995)}100%{transform:scale(1);opacity:1}}
 
@@ -221,6 +222,10 @@ a{color:inherit}
 .prog button:hover::before{background:#ebdccd}
 .mb{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:4px 6px 12px 4px;margin:0 -6px 0 -4px;scrollbar-width:thin}
 #panel{will-change:transform,opacity}
+.mb{display:flex;flex-direction:column}
+#panel{flex:1 0 auto;display:flex;flex-direction:column}
+.ctr{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;padding-bottom:8px}
+.ctr>.fld{margin-bottom:0}
 .sh1{display:flex;align-items:center;gap:16px;margin-bottom:20px}
 .sh1 .t{width:54px;height:54px;border-radius:18px;flex:none;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 12px 24px -10px rgba(234,88,12,.7)}
 .sh1 .t svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -271,6 +276,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:44px;background
 .warnb b{display:block;margin-bottom:6px;color:#7c2d12}
 .warnb.one{padding:11px 16px}.warnb.one b{margin:0}
 .warnb .chips{margin-top:6px}.warnb .cp{padding:4px 11px;font-size:12px;border-color:#fdba74;color:#9a3412;background:#fff}
+.btn.pri.dim{opacity:.55}
 .okb{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:16px;background:#f0fdf4;border:1px solid #bbf7d0;margin-bottom:16px;color:#166534;font-size:14px;font-weight:600}
 .okb svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:pop .6s var(--spring)}
 .sumg{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
@@ -280,6 +286,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:44px;background
 .sumg small{font-size:11px;color:var(--mute);font-weight:600}
 .sumg span{font-size:14px;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sumg .miss span{color:#c2410c}
+.sumg button.shake{animation:nudge .45s var(--ease);border-color:#fdba74}
 .mf{display:flex;align-items:center;gap:10px;padding-top:16px;border-top:1px solid var(--line)}
 .mf .sp{flex:1}
 .mf .btn{height:50px}
@@ -449,11 +456,10 @@ const I18N={
  back:{en:'Back',bn:'পেছনে'},
  continueBtn:{en:'Continue',bn:'পরবর্তী'},
  createCover:{en:'Create cover',bn:'কভার তৈরি করুন'},
- createAnyway:{en:'Create anyway',bn:'তবুও তৈরি করুন'},
- readyTitle:{en:'Your cover is ready',bn:'আপনার কভার প্রস্তুত'},
+  readyTitle:{en:'Your cover is ready',bn:'আপনার কভার প্রস্তুত'},
  readySub:{en:'A4 · ready to print',bn:'A4 · প্রিন্টের জন্য প্রস্তুত'},
  editDetails:{en:'Edit details',bn:'তথ্য সম্পাদনা করুন'},
- toastEmpty:{en:'Some details are empty. Tap again to continue anyway.',bn:'কিছু তথ্য খালি আছে। চালিয়ে যেতে আবার ট্যাপ করুন।'},
+ toastEmpty:{en:'Fill in every empty field to create your cover.',bn:'কভার তৈরি করতে সব ফাঁকা তথ্য পূরণ করুন।'},
  stepType_t:{en:'What are you making?',bn:'কোন কভার বানাতে চান?'},
  stepType_s:{en:'Choose the kind of cover first.',bn:'প্রথমে কভারের ধরন বেছে নিন।'},
  optNotebook_t:{en:'Practical cover',bn:'ব্যবহারিক খাতার কভার'},
@@ -467,7 +473,7 @@ const I18N={
  stepCover_t:{en:'Cover & course',bn:'কভার ও কোর্স'},
  stepCover_s:{en:'Title, department and course name.',bn:'শিরোনাম, বিভাগ ও কোর্সের নাম।'},
  stepCourseExam_t:{en:'Course & exam',bn:'কোর্স ও পরীক্ষা'},
- stepCourseExam_s:{en:'Course code, session, year and exam code.',bn:'কোর্স কোড, সেশন, শ্রেণি ও পরীক্ষার কোড।'},
+ stepCourseExam_s:{en:'Course code, session, class, exam code and practical year.',bn:'কোর্স কোড, সেশন, শ্রেণি, পরীক্ষার কোড ও ব্যবহারিক সাল।'},
  stepExp_t:{en:'Cover & experiment',bn:'কভার ও পরীক্ষণ'},
  stepExp_s:{en:'Title, department and experiment number.',bn:'শিরোনাম, বিভাগ ও পরীক্ষণ নং।'},
  stepDates_t:{en:'Experiment details',bn:'পরীক্ষণের বিবরণ'},
@@ -497,6 +503,7 @@ const I18N={
  lbl_expNo:{en:'Experiment no.',bn:'পরীক্ষণ নং'},
  ph_expNo:{en:'e.g. 05',bn:'যেমন: 05'},
  lbl_pracYear:{en:'Practical year',bn:'ব্যবহারিক বর্ষ'},
+ lbl_pracExamYear:{en:'Practical exam year',bn:'ব্যবহারিক পরীক্ষার সাল'},
  ph_pracYear:{en:'e.g. 2026',bn:'যেমন: 2026'},
  lbl_expDate:{en:'Date of experiment',bn:'পরীক্ষণের তারিখ'},
  lbl_subDate:{en:'Date of submission',bn:'জমাদানের তারিখ'},
@@ -504,6 +511,8 @@ const I18N={
  lbl_expName:{en:'Experiment name',bn:'পরীক্ষণের নাম'},
  ph_expName:{en:'e.g. Determination of g using a simple pendulum',bn:'যেমন: সরল দোলকের সাহায্যে g নির্ণয়'},
  lbl_name:{en:'Name',bn:'নাম'},
+ lbl_fullName:{en:'Full name',bn:'পূর্ণ নাম'},
+ ph_fullName:{en:'e.g. Your full name',bn:'যেমন: আপনার পূর্ণ নাম'},
  lbl_coverTitle:{en:'Cover title',bn:'কভারের শিরোনাম'},
  lbl_studentName:{en:'Student Name',bn:'শিক্ষার্থীর নাম'},
  defaultTitle:{en:'Practical Notebook',bn:'ব্যবহারিক খাতা'},
@@ -514,7 +523,7 @@ const I18N={
  practicalWord:{en:'Practical',bn:'ব্যবহারিক'},
  collegeName:{en:'GOVT. SAADAT COLLEGE',bn:"সরকারি সা'দত কলেজ"},
  collegeLoc:{en:'Karatia, Tangail',bn:'করটিয়া, টাঙ্গাইল'},
- missingBody:{en:'They will show as blank lines. Tap one to fill it in.',bn:'এগুলো ফাঁকা লাইন হিসেবে দেখা যাবে। পূরণ করতে একটিতে ট্যাপ করুন।'},
+ missingBody:{en:'Fill them in to create your cover. Tap one to jump to it.',bn:'কভার তৈরি করতে এগুলো পূরণ করুন। একটিতে ট্যাপ করলে সেখানে যাবেন।'},
  okMessage:{en:'Everything is filled in. Your cover is ready.',bn:'সব তথ্য পূরণ করা হয়েছে। আপনার কভার প্রস্তুত।'},
  notFilled:{en:'Not filled',bn:'পূরণ করা হয়নি'},
  bnNoticeTitle:{en:"Looks like you're typing in Bangla",bn:''},
@@ -544,7 +553,7 @@ function buildCover(tpl,kind){
   return `${WM}<div class="f1"></div><div class="f2"></div><div class="in">
   ${CLS_HEAD(1)}
   <div class="mid"><div class="tb"><div class="ell">${dp}<span data-f="department"></span></div><div class="ttl" data-f="title"></div></div>
-   <div class="cr"><div class="rows">${R1(t('lbl_courseTitle'),'course-title')}${R1(t('lbl_courseCode'),'course-code')}${R1(t('lbl_session'),'session')}</div></div></div>
+   <div class="cr"><div class="rows">${R1(t('lbl_pracExamYear'),'prac-year')}${R1(t('lbl_courseTitle'),'course-title')}${R1(t('lbl_courseCode'),'course-code')}${R1(t('lbl_session'),'session')}</div></div></div>
   <div class="sb"><div class="sub">${t('submittedBy')}</div><div class="rows">${R1(t('lbl_name'),'name')}${R1(t('lbl_academicYear'),'academic-year')}${R1(t('lbl_examCode'),'exam-code')}${R1(t('lbl_roll'),'roll')}${R1(t('lbl_regNo'),'reg-no')}</div></div></div>`;
  if(tpl==='classic'&&kind==='experiment')
   return `${WM}<div class="f1"></div><div class="f2"></div><div class="in">
@@ -693,15 +702,14 @@ const stepsFor=kind=>kind==='experiment'?[LANG_STEP(),TYPE_STEP(),LOOK_STEP(),
    {k:'course-code',l:t('lbl_courseCode'),ph:t('ph_courseCode'),mode:'numeric'},
    {k:'session',l:t('lbl_session'),ph:t('ph_session')},
    {k:'academic-year',l:t('lbl_academicYear'),ph:t('ph_academicYear'),full:1},
-   {k:'exam-code',l:t('lbl_examCode'),ph:t('ph_examCode'),mode:'numeric',full:1}]},
+   {k:'exam-code',l:t('lbl_examCode'),ph:t('ph_examCode'),mode:'numeric'},
+    {k:'prac-year',l:t('lbl_pracExamYear'),ph:t('ph_pracYear'),mode:'numeric',max:4}]},
  F_YOU(),REVIEW_STEP()];
 let STEPS=stepsFor(S.draft.kind),LAST=STEPS.length-1;
-const req=()=>S.draft.kind==='experiment'
-  ?[['name',t('lbl_name')],['exp-no',t('lbl_expNo')],['exp-name',t('lbl_expName')],['exam-code',t('lbl_examCode')],['roll',t('lbl_roll')],['reg-no',t('lbl_regNo')]]
-  :[['name',t('lbl_name')],['course-title',t('lbl_courseTitle')],['course-code',t('lbl_courseCode')],['exam-code',t('lbl_examCode')],['roll',t('lbl_roll')],['reg-no',t('lbl_regNo')]];
+const req=()=>summary(); // every field on the cover must be filled
 const summary=()=>S.draft.kind==='experiment'
   ?[['department',t('lbl_department')],['exp-no',t('lbl_expNo')],['exp-name',t('lbl_expName')],['exp-date',t('lbl_expDate')],['sub-date',t('lbl_subDate')],['prac-year',t('lbl_pracYear')],['session',t('lbl_session')],['name',t('lbl_name')],['academic-year',t('lbl_class')],['exam-code',t('lbl_examCode')],['roll',t('lbl_roll')],['reg-no',t('lbl_regNo')]]
-  :[['department',t('lbl_department')],['course-title',t('lbl_courseTitle')],['course-code',t('lbl_courseCode')],['session',t('lbl_session')],['name',t('lbl_name')],['academic-year',t('lbl_academicYear')],['exam-code',t('lbl_examCode')],['roll',t('lbl_roll')],['reg-no',t('lbl_regNo')]];
+  :[['department',t('lbl_department')],['course-title',t('lbl_courseTitle')],['course-code',t('lbl_courseCode')],['session',t('lbl_session')],['prac-year',t('lbl_pracExamYear')],['name',t('lbl_name')],['academic-year',t('lbl_academicYear')],['exam-code',t('lbl_examCode')],['roll',t('lbl_roll')],['reg-no',t('lbl_regNo')]];
 const stepOf=k=>{const i=STEPS.findIndex(s=>s.fields&&s.fields.some(f=>f.k===k));return i<0?0:i};
 const missing=()=>req().filter(r=>!(S.draft[r[0]]||'').trim());
 let cur=0,busy=false,ack=false;
@@ -740,9 +748,9 @@ function panelHTML(i){
   const st=STEPS[i];
   const bd=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),stepLabel=LANG==='bn'?`ধাপ ${bd(i+1)} / ${bd(STEPS.length)}`:`Step ${i+1} of ${STEPS.length}`;
   const head=`<div class="sh1"><div class="t">${ICON[st.ic]}</div><div><small>${stepLabel}</small><h2 id="mTitle">${st.t}</h2><p>${st.s}</p></div></div>`;
-  if(st.custom==='lang')return head+langHTML();
-  if(st.custom==='type')return head+typeHTML();
-  if(st.custom==='look')return head+lookHTML();
+  if(st.custom==='lang')return head+`<div class="ctr">${langHTML()}</div>`;
+  if(st.custom==='type')return head+`<div class="ctr">${typeHTML()}</div>`;
+  if(st.custom==='look')return head+`<div class="ctr">${lookHTML()}</div>`;
   if(st.custom==='review')return head+reviewHTML();
   return head+bnNoticeHTML()+`<div class="fgrid">${st.fields.map(fieldHTML).join('')}</div>`;
 }
@@ -790,8 +798,8 @@ function buildProg(){
 }
 buildProg();
 const nextLabel=()=>cur<LAST?`${t('continueBtn')} <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`
-  :`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg>${missing().length&&ack?t('createAnyway'):t('createCover')}`;
-function updateNext(){const n=$('#next');if(!n.disabled)n.innerHTML=nextLabel()}
+  :`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg>${t('createCover')}`;
+function updateNext(){const n=$('#next');if(!n.disabled)n.innerHTML=nextLabel();const blocked=cur===LAST&&missing().length>0;n.classList.toggle('dim',blocked);n.setAttribute('aria-disabled',blocked)}
 function chrome(){
   $$('#prog button').forEach((b,i)=>{b.classList.toggle('on',i<=cur);b.setAttribute('aria-selected',i===cur)});
   $('#back').hidden=cur===0;updateNext();
@@ -809,8 +817,11 @@ async function go(n){
 function next(){if(cur<LAST)go(cur+1);else guarded(create)}
 $('#next').onclick=next;$('#back').onclick=()=>go(cur-1);
 function guarded(run){
-  if(!missing().length||ack)return run();
-  ack=true;updateNext();const w=$('#warn');if(w){w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake')}
+  if(!missing().length)return run();
+  const w=$('#warn');if(w){w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake')}
+  const empties=$$('.sumg .miss');
+  empties.forEach(b=>b.classList.remove('shake'));void $('#panel').offsetWidth;
+  empties.forEach(b=>b.classList.add('shake'));
   toast(t('toastEmpty'));
 }
 /* ================= i18n DOM refresh + language switching ================= */
@@ -854,6 +865,7 @@ function morph(mini){
   clearTimeout(morph.t);morph.t=setTimeout(()=>{mc.style.cssText=''},700);
 }
 function create(){
+  if(missing().length)return;
   if(!mc.classList.contains('mini'))morph(true);
   $('#rname').textContent=t('readySub');
   res.dataset.s='done';
@@ -864,6 +876,7 @@ function showReady(){ // restore the "ready" card without animation
   $('#rname').textContent=t('readySub');res.dataset.s='done';
 }
 async function printCover(){
+  if(missing().length){backToForm();guarded(create);return}
   repaintAll();
   // make sure the fonts and logo are really loaded before the print preview is taken
   try{
@@ -914,7 +927,7 @@ function openModal(step){
   cur=-1;$('#panel').innerHTML='';
   applyI18n();
   repaint();go(step);
-  if(S.created)showReady();
+  if(S.created&&!missing().length)showReady();else if(S.created){S.created=false;persist()}
   requestAnimationFrame(()=>{fit(pvBox);requestAnimationFrame(()=>{modal.classList.add('open');fit(pvBox);
     if(!S.created&&matchMedia('(pointer:fine)').matches)setTimeout(()=>{const i=$('#panel input');if(i)i.focus()},520)})});
 }
