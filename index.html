@@ -515,7 +515,7 @@ const I18N={
  ph_fullName:{en:'e.g. Your full name',bn:'যেমন: আপনার পূর্ণ নাম'},
  lbl_coverTitle:{en:'Cover title',bn:'কভারের শিরোনাম'},
  lbl_studentName:{en:'Student Name',bn:'শিক্ষার্থীর নাম'},
- defaultTitle:{en:'Practical Notebook',bn:'ব্যবহারিক খাতা'},
+ defaultTitle:{en:'Practical Notebook',bn:'প্র্যাকটিক্যাল খাতা'},
  deptPrefix:{en:'Department of ',bn:'বিভাগ: '},
  submittedBy:{en:'Submitted by',bn:'উপস্থাপনায়'},
  labReport:{en:'LABORATORY REPORT',bn:'ল্যাবরেটরি রিপোর্ট'},
@@ -639,7 +639,7 @@ function saving(){clearTimeout(saveT);saveT=setTimeout(persist,400)}
 const prev=mountCover($('#pvBox'),{anim:true});
 const exp=mountCover($('#exportHost'),{print:true});
 const SAMPLE_EN={title:'Practical Notebook',department:'Physics','course-title':'Electricity & Magnetism','course-code':'212808',session:'2023-24',name:'Your Name','academic-year':'Hons. 3rd year','exam-code':'2201',roll:'50','reg-no':'20230001','exp-no':'05','exp-date':'09-09-2026','sub-date':'20-11-2026','exp-name':'Determination of g using a simple pendulum','prac-year':'2026','exp-title':'LABORATORY REPORT'};
-const SAMPLE_BN={title:'ব্যবহারিক খাতা',department:'পদার্থবিজ্ঞান','course-title':'তড়িৎ ও চুম্বকত্ব','course-code':'212808',session:'2023-24',name:'আপনার নাম','academic-year':'অনার্স ৩য় বর্ষ','exam-code':'2201',roll:'50','reg-no':'20230001','exp-no':'05','exp-date':'09-09-2026','sub-date':'20-11-2026','exp-name':'সরল দোলকের সাহায্যে g নির্ণয়','prac-year':'2026','exp-title':'ল্যাবরেটরি রিপোর্ট'};
+const SAMPLE_BN={title:'প্র্যাকটিক্যাল খাতা',department:'পদার্থবিজ্ঞান','course-title':'তড়িৎ ও চুম্বকত্ব','course-code':'212808',session:'2023-24',name:'আপনার নাম','academic-year':'অনার্স ৩য় বর্ষ','exam-code':'2201',roll:'50','reg-no':'20230001','exp-no':'05','exp-date':'09-09-2026','sub-date':'20-11-2026','exp-name':'সরল দোলকের সাহায্যে g নির্ণয়','prac-year':'2026','exp-title':'ল্যাবরেটরি রিপোর্ট'};
 const SAMPLE=()=>LANG==='bn'?SAMPLE_BN:SAMPLE_EN;
 const pvBox=$('#pvBox');
 new ResizeObserver(()=>fit(pvBox)).observe($('#pvs'));
