@@ -383,7 +383,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:44px;background
 @media(max-width:760px){
   .modal{padding:12px}
   .mc{width:min(620px,100%);height:min(530px,calc(100dvh - 24px));border-radius:28px}
-  .mc.mini{height:330px}
+  .mc.mini{height:410px}
   .ml{padding:16px 18px 16px}
   .mh{margin-bottom:12px}
   .langlbl{height:34px;padding:0 11px 0 9px;font-size:12px;gap:5px}.langlbl svg{width:14px;height:14px}
@@ -414,7 +414,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:44px;background
 .pvs .cvbox{position:absolute;left:50%;top:50%;translate:-50% -50%;border-radius:4px;box-shadow:0 24px 44px -18px rgba(90,40,10,.45),0 0 0 1px rgba(28,20,16,.08);background:#fff}
 /* result state */
 .res{display:none;position:relative;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;min-width:0;background:radial-gradient(120% 80% at 80% 0%,var(--glow1) 0%,transparent 60%),var(--surf)}
-.mc.mini{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);width:min(380px,100%);height:330px}
+.mc.mini{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);width:min(420px,100%);height:410px}
 .mc.mini .ml{display:none}
 .mc.mini .res{display:flex}
 .res h3{margin:18px 0 4px;font-size:22px;letter-spacing:-.03em}
@@ -434,8 +434,9 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:44px;background
 .tick{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 18px 34px -12px rgba(234,88,12,.65);animation:pop .7s var(--ease) both}
 .tick svg{width:40px;height:40px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:dash .5s .25s var(--ease) forwards}
 @keyframes dash{to{stroke-dashoffset:0}}
-.racts{display:flex;gap:10px;width:100%;margin-top:24px}
-.racts .btn{flex:1;padding:0 12px}
+.racts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:24px}
+.racts .btn{padding:0 12px;min-width:0}
+.racts .again{grid-column:1/-1}
 .rlinks{display:flex;gap:22px;margin-top:18px;font-size:14px}
 /* preview lightbox */
 .lb{position:fixed;inset:0;z-index:150;display:grid;grid-template-rows:minmax(0,1fr) auto;background:rgba(28,15,8,.82);animation:fade .3s var(--ease) both}
@@ -505,7 +506,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:44px;background
       <div class="rdone">
         <div class="tick"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></div>
         <h3 id="rtitle" data-i18n="readyTitle">Your cover is ready</h3><p id="rname">A4 &middot; ready to print</p>
-        <div class="racts"><button class="btn" id="rprev" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="preview">Preview</span></button><button class="btn pri" id="rprint" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg><span data-i18n="print">Print</span></button></div>
+        <div class="racts"><button class="btn again" id="ragain" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="createAgain">Create again</span></button><button class="btn" id="rprev" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="preview">Preview</span></button><button class="btn pri" id="rprint" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg><span data-i18n="print">Print</span></button></div>
         <div class="rlinks"><button class="link" id="redit" type="button" data-i18n="editDetails">Edit details</button></div>
       </div>
     </section>
@@ -540,6 +541,7 @@ const I18N={
   readyTitle:{en:'Your cover is ready',bn:'আপনার কভার প্রস্তুত'},
  readySub:{en:'A4 · ready to print',bn:'A4 · প্রিন্টের জন্য প্রস্তুত'},
  editDetails:{en:'Edit details',bn:'তথ্য সম্পাদনা করুন'},
+ createAgain:{en:'Create again',bn:'আবার তৈরি করুন'},
  toastEmpty:{en:'Fill in every empty field to create your cover.',bn:'কভার তৈরি করতে সব ফাঁকা তথ্য পূরণ করুন।'},
  stepType_t:{en:'What are you making?',bn:'কোন কভার বানাতে চান?'},
  stepType_s:{en:'Choose the kind of cover first.',bn:'প্রথমে কভারের ধরন বেছে নিন।'},
@@ -1179,6 +1181,12 @@ async function printCover(){
   window.print();
 }
 function backToForm(){S.created=false;persist();if(mc.classList.contains('mini'))morph(false);delete res.dataset.s}
+function newCover(){ // start a fresh cover: clear this cover's answers and go back to step 1
+  FIELDS.forEach(f=>{S.draft[f]=''});S.draft.title='';
+  S.created=false;persist();closeLb();
+  if(mc.classList.contains('mini'))morph(false);
+  delete res.dataset.s;repaint();go(0);
+}
 function openLb(){
   paint(big,S.draft);$('#lb').hidden=false;requestAnimationFrame(()=>fit($('#lbBox')));
 }
@@ -1186,7 +1194,7 @@ function closeLb(){$('#lb').hidden=true}
 const big=mountCover($('#lbBox'));
 new ResizeObserver(()=>fit($('#lbBox'))).observe($('#lbs'));
 $('#rprint').onclick=printCover;$('#lbprint').onclick=printCover;$('#rprev').onclick=openLb;$('#lbclose').onclick=closeLb;
-$('#redit').onclick=backToForm;$('#rclose').onclick=()=>closeModal();
+$('#redit').onclick=backToForm;$('#ragain').onclick=newCover;$('#rclose').onclick=()=>closeModal();
 function burst(el){
   if(RM)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,cols=['#ea580c','#f59e0b','#fb923c','#dc2626','#fcd34d','#16a34a'];
   for(let i=0;i<26;i++){const c=document.createElement('i');c.className='cf';c.style.left=cx+'px';c.style.top=cy+'px';c.style.background=cols[i%cols.length];document.body.appendChild(c);
