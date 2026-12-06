@@ -189,6 +189,18 @@ a{color:inherit}
 .k-exp.t-minimal dl{margin-top:3mm}
 .k-exp.t-minimal .dr{padding:2mm 0}
 .k-exp.t-minimal .bot dl{margin-top:0}
+/* experiment cover: number sits right under the title; name + dates are centred in the space that is left */
+.t-classic.k-exp .exn{margin-top:0}
+.t-classic.k-exp .exn .v{min-height:11mm}
+.t-classic .xl{display:flex;align-items:baseline;justify-content:center;gap:4mm;margin-top:3mm}
+.t-classic .xl small{font-size:13pt;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#333}
+.t-classic .xl b{font-size:40pt;font-weight:900;color:var(--ac);line-height:1}
+.t-classic .xl b:empty{display:inline-block;min-width:18mm;height:1em;border-bottom:.35mm dotted #222}
+.t-minimal .en{margin-top:7mm}
+.t-minimal .en .no{font-size:64pt}
+.t-minimal .mdl{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.t-minimal .mdl .nm{margin-top:0;min-height:0}
+.cv.lang-bn .xl small{letter-spacing:0!important;text-transform:none!important}
 /* Bangla static labels: uppercase/letter-spacing/italic are English-script conventions that
    distort Bengali conjuncts, so neutralize them wherever the cover language is Bangla. */
 .cv.lang-bn .col,.cv.lang-bn .loc,.cv.lang-bn .ell,.cv.lang-bn .ttl,.cv.lang-bn .lab,
@@ -198,6 +210,43 @@ a{color:inherit}
 .lang-bn .sub,.cv.lang-bn .exn .l,.cv.lang-bn .r .l,.cv.lang-bn dt{letter-spacing:0!important;text-transform:none!important;font-style:normal!important}
 #exportHost{position:fixed;left:0;top:0;width:210mm;height:297mm;opacity:0;pointer-events:none;z-index:-1}
 
+/* ---------- date picker ---------- */
+.dpw{position:relative}
+.dpw .inp.dp{cursor:pointer;padding-right:50px;caret-color:transparent;text-overflow:ellipsis}
+.dpw svg{position:absolute;right:17px;top:50%;width:20px;height:20px;margin-top:-10px;stroke:var(--a1);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.dpov{position:fixed;inset:0;z-index:160;display:grid;place-items:center;padding:16px;background:rgba(28,15,8,.45);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);opacity:0;transition:opacity .25s var(--in)}
+.dpov[hidden]{display:none}
+.dpov.on{opacity:1;transition:opacity .3s var(--ease)}
+.dpc{width:min(344px,100%);background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 40px 90px -24px rgba(40,15,0,.6);transform:translateY(18px) scale(.96);opacity:0;transition:transform .28s var(--in),opacity .2s;outline:0}
+.dpov.on .dpc{transform:none;opacity:1;transition:transform .6s var(--spring),opacity .3s var(--ease)}
+.dph{padding:18px 22px 17px;color:#fff;background:linear-gradient(135deg,var(--a1),var(--a2))}
+.dph small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.dph b{display:block;margin-top:4px;font-size:22px;font-weight:900;letter-spacing:-.02em;line-height:1.2}
+.dpn{display:flex;align-items:center;gap:6px;padding:14px 14px 4px 18px}
+.dpt{flex:1;display:flex;align-items:center;gap:6px;border:0;background:none;padding:7px 10px;margin-left:-10px;border-radius:12px;font-size:16px;font-weight:800;color:var(--ink);text-align:left;justify-content:flex-start;transition:background .2s}
+.dpt:hover{background:#fff4ea}
+.dpt svg{width:14px;height:14px;stroke:var(--a1);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.dpa{width:36px;height:36px;border-radius:50%;border:0;background:#f8eee4;display:grid;place-items:center;transition:transform .3s var(--spring),background .2s}
+.dpa:hover{background:#f1e2d3}.dpa:active{transform:scale(.88)}
+.dpa svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.dpg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px 0;padding:6px 14px 8px;animation:dpIn .28s var(--ease)}
+.dpg.m{grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 14px 12px}
+@keyframes dpIn{from{opacity:0;transform:translateY(6px)}}
+.dpw7{text-align:center;font-size:10.5px;font-weight:800;color:var(--mute);padding:6px 0 4px;letter-spacing:.02em}
+.dpd{height:40px;border:0;background:none;border-radius:50%;font-size:14.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;transition:background .15s,color .15s,transform .3s var(--spring)}
+.dpd:hover{background:#fff1e4}
+.dpd:active{transform:scale(.9)}
+.dpd.t{box-shadow:inset 0 0 0 1.5px var(--a1);color:var(--a1)}
+.dpd.s{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;box-shadow:0 8px 16px -6px rgba(234,88,12,.7)}
+.dpg.m .dpd{border-radius:14px;height:46px;font-size:14px}
+.dpf{display:flex;gap:8px;padding:6px 14px 16px}
+.dpf button{flex:1;height:44px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:800;color:var(--ink2);transition:transform .3s var(--spring),border-color .2s}
+.dpf button:hover:not(:disabled){border-color:#f0c8a2}
+.dpf button:active:not(:disabled){transform:scale(.97)}
+.dpf button:disabled{opacity:.4}
+.dpf .p{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dpd:focus-visible,.dpa:focus-visible,.dpt:focus-visible,.dpf button:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
+@media(max-width:560px){.dpov{place-items:end center;padding:0}.dpc{width:100%;border-radius:28px 28px 0 0;padding-bottom:env(safe-area-inset-bottom,0px);transform:translateY(40px)}.dpd{height:44px}}
 /* ---------- modal ---------- */
 .modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:rgba(28,15,8,.62);opacity:0;transition:opacity .22s var(--in)}
 .modal.nofade{transition:none}
@@ -478,8 +527,8 @@ const I18N={
  stepExp_t:{en:'Cover & experiment',bn:'কভার ও পরীক্ষণ'},
  stepExp_s:{en:'Title, department and experiment number.',bn:'শিরোনাম, বিভাগ ও পরীক্ষণ নং।'},
  stepDates_t:{en:'Experiment details',bn:'পরীক্ষণের বিবরণ'},
- stepDates_s:{en:'Name, dates, session and exam code.',bn:'নাম, তারিখ, সেশন ও পরীক্ষার কোড।'},
- stepYouExp_s:{en:'Your name, class, roll and registration number.',bn:'নাম, শ্রেণি, রোল ও রেজিস্ট্রেশন নম্বর।'},
+ stepDates_s:{en:'Experiment name, date and submission date.',bn:'পরীক্ষণের নাম, তারিখ ও জমাদানের তারিখ।'},
+ stepYouExp_s:{en:'Your name, roll, registration number and session.',bn:'নাম, রোল, রেজিস্ট্রেশন নম্বর ও সেশন।'},
  stepYou_t:{en:'About you',bn:'আপনার পরিচয়'},
  stepYou_s:{en:'Your name, roll and registration number.',bn:'নাম, রোল ও রেজিস্ট্রেশন নম্বর।'},
  stepReview_t:{en:'Review & create',bn:'দেখে নিন ও তৈরি করুন'},
@@ -508,7 +557,9 @@ const I18N={
  ph_pracYear:{en:'e.g. 2026',bn:'যেমন: ২০২৬'},
  lbl_expDate:{en:'Date of experiment',bn:'পরীক্ষণের তারিখ'},
  lbl_subDate:{en:'Date of submission',bn:'জমাদানের তারিখ'},
- ph_date:{en:'dd-mm-yyyy',bn:'দিন-মাস-বছর'},
+ ph_date:{en:'Select date',bn:'তারিখ বেছে নিন'},
+ dpNone:{en:'No date selected',bn:'তারিখ নির্বাচন করা হয়নি'},dpToday:{en:'Today',bn:'আজ'},dpClear:{en:'Clear',bn:'মুছুন'},
+ dpPrev:{en:'Previous',bn:'আগের'},dpNext:{en:'Next',bn:'পরের'},dpChoose:{en:'Choose month or year',bn:'মাস বা বছর বেছে নিন'},
  lbl_expName:{en:'Experiment name',bn:'পরীক্ষণের নাম'},
  ph_expName:{en:'e.g. Determination of g using a simple pendulum',bn:'যেমন: সরল দোলকের সাহায্যে g নির্ণয়'},
  lbl_name:{en:'Name',bn:'নাম'},
@@ -562,10 +613,10 @@ function buildCover(tpl,kind){
   return `${WM}<div class="f1"></div><div class="f2"></div><div class="in">
   ${CLS_HEAD(1)}
   <div class="mid"><div class="tb"><div class="ell">${dp}<span data-f="department"></span>${ds}</div><div class="lab" data-f="exp-title"></div>
-   <div class="prac">${t('practicalExam')} &ndash; <span class="yr" data-f="prac-year" data-boxes="4"></span></div></div>
-   <div class="cr"><div class="rows">${R1(t('lbl_expNo'),'exp-no')}${R1(t('lbl_expDate'),'exp-date')}${R1(t('lbl_subDate'),'sub-date')}</div>
-   <div class="exn"><span class="l">${t('lbl_expName')}</span><span class="c">:</span><span class="v" data-f="exp-name"></span></div></div></div>
-  <div class="sb"><div class="sub">${t('submittedBy')}</div><div class="rows">${R1(t('lbl_studentName'),'name')}${R1(t('lbl_class'),'academic-year')}${R1(t('lbl_roll'),'roll')}${R1(t('lbl_examCode'),'exam-code')}${R1(t('lbl_regNo'),'reg-no')}${R1(t('lbl_session'),'session')}</div></div></div>`;
+   <div class="xl"><small>${t('lbl_expNo')}</small><b data-f="exp-no"></b></div></div>
+   <div class="cr"><div class="exn"><span class="l">${t('lbl_expName')}</span><span class="c">:</span><span class="v" data-f="exp-name"></span></div>
+   <div class="rows">${R1(t('lbl_expDate'),'exp-date')}${R1(t('lbl_subDate'),'sub-date')}</div></div></div>
+  <div class="sb"><div class="sub">${t('submittedBy')}</div><div class="rows">${R1(t('lbl_studentName'),'name')}${R1(t('lbl_roll'),'roll')}${R1(t('lbl_regNo'),'reg-no')}${R1(t('lbl_session'),'session')}</div></div></div>`;
  if(tpl==='minimal'&&kind==='notebook')
   return `${WM}<div class="fr"></div><div class="strip"></div><div class="in">${MIN_TOP()}
   <div class="ttl" data-f="title"></div><div class="dept">${dp}<span data-f="department"></span>${ds}</div>
@@ -573,11 +624,11 @@ function buildCover(tpl,kind){
   <div class="bot"><h4>${t('submittedBy')}</h4><dl>${R3(t('lbl_name'),'name')}${R3(t('lbl_academicYear'),'academic-year')}${R3(t('lbl_examCode'),'exam-code')}${R3(t('lbl_roll'),'roll')}${R3(t('lbl_regNo'),'reg-no')}</dl></div></div>`;
  // minimal-experiment
  return `${WM}<div class="fr"></div><div class="strip"></div><div class="in">${MIN_TOP()}
-  <div class="ttl" data-f="exp-title"></div><div class="dept">${dp}<span data-f="department"></span>${ds} &middot; ${t('practicalWord')} <span data-f="prac-year"></span></div>
+  <div class="ttl" data-f="exp-title"></div><div class="dept">${dp}<span data-f="department"></span>${ds}</div>
   <div class="en"><div class="no"><small>${t('lbl_expNo')}</small><span data-f="exp-no"></span></div></div>
-  <div class="nm"><small>${t('lbl_expName')}</small><span data-f="exp-name"></span></div>
-  <dl>${R3(t('lbl_expDate'),'exp-date')}${R3(t('lbl_subDate'),'sub-date')}</dl>
-  <div class="bot"><h4>${t('submittedBy')}</h4><dl>${R3(t('lbl_studentName'),'name')}${R3(t('lbl_class'),'academic-year')}${R3(t('lbl_roll'),'roll')}${R3(t('lbl_examCode'),'exam-code')}${R3(t('lbl_regNo'),'reg-no')}${R3(t('lbl_session'),'session')}</dl></div></div>`;
+  <div class="mdl"><div class="nm"><small>${t('lbl_expName')}</small><span data-f="exp-name"></span></div>
+  <dl>${R3(t('lbl_expDate'),'exp-date')}${R3(t('lbl_subDate'),'sub-date')}</dl></div>
+  <div class="bot"><h4>${t('submittedBy')}</h4><dl>${R3(t('lbl_studentName'),'name')}${R3(t('lbl_roll'),'roll')}${R3(t('lbl_regNo'),'reg-no')}${R3(t('lbl_session'),'session')}</dl></div></div>`;
 }
 const DEFTITLE=()=>t('defaultTitle');
 const insts=[];
@@ -663,7 +714,7 @@ const heroBoxes=[['classic','notebook'],['minimal','notebook'],['classic','exper
     a.classList.remove('on');a.classList.add('out');b.classList.remove('out');b.classList.add('on');setTimeout(()=>a.classList.remove('out'),1300)},3600)})();
 function repaint(){paint(prev,S.draft)}
 function repaintAll(){paint(prev,S.draft);paint(exp,S.draft)}
-function hl(key){$$('.hl',prev.el).forEach(n=>n.classList.remove('hl'));if(!key)return;const n=$(`[data-f="${key}"]`,prev.el);if(n)(n.closest('.r,.dr,.exn')||n).classList.add('hl')}
+function hl(key){$$('.hl',prev.el).forEach(n=>n.classList.remove('hl'));if(!key)return;const n=$(`[data-f="${key}"]`,prev.el);if(n)(n.closest('.r,.dr,.exn,.xl,.en,.nm')||n).classList.add('hl')}
 
 
 /* ================= STEPS ================= */
@@ -689,21 +740,18 @@ const REVIEW_STEP=()=>({id:'done',t:t('stepReview_t'),s:t('stepReview_s'),ic:'ch
 /* Every kind has the same 7 steps (language first); every form step is exactly 3 rows, so all cards look alike. */
 const F_YOU_EXP=()=>({id:'you',t:t('stepYou_t'),s:t('stepYouExp_s'),ic:'user',fields:[
    {k:'name',l:t('lbl_fullName'),ph:t('ph_fullName'),full:1},
-   {k:'academic-year',l:t('lbl_class'),ph:t('ph_academicYear'),full:1},
    {k:'roll',l:t('lbl_roll'),ph:t('ph_roll'),mode:'numeric'},
-   {k:'reg-no',l:t('lbl_regNo'),ph:t('ph_regNo'),mode:'numeric'}]});
+   {k:'reg-no',l:t('lbl_regNo'),ph:t('ph_regNo'),mode:'numeric'},
+   {k:'session',l:t('lbl_session'),ph:t('ph_session'),full:1}]});
 const stepsFor=kind=>kind==='experiment'?[LANG_STEP(),TYPE_STEP(),LOOK_STEP(),
  {id:'exp',t:t('stepExp_t'),s:t('stepExp_s'),ic:'flask',fields:[
    {k:'exp-title',l:t('lbl_coverTitle'),ph:t('labReport'),full:1,max:40},
    {k:'department',l:t('lbl_department'),ph:t('ph_department'),full:1,list:'depts'},
-   {k:'exp-no',l:t('lbl_expNo'),ph:t('ph_expNo')},
-   {k:'prac-year',l:t('lbl_pracYear'),ph:t('ph_pracYear'),mode:'numeric',max:4}]},
+   {k:'exp-no',l:t('lbl_expNo'),ph:t('ph_expNo'),full:1}]},
  {id:'dates',t:t('stepDates_t'),s:t('stepDates_s'),ic:'cal',fields:[
    {k:'exp-name',l:t('lbl_expName'),ph:t('ph_expName'),full:1,max:110},
-   {k:'exp-date',l:t('lbl_expDate'),ph:t('ph_date')},
-   {k:'sub-date',l:t('lbl_subDate'),ph:t('ph_date')},
-   {k:'session',l:t('lbl_session'),ph:t('ph_session')},
-   {k:'exam-code',l:t('lbl_examCode'),ph:t('ph_examCode'),mode:'numeric'}]},
+   {k:'exp-date',l:t('lbl_expDate'),ph:t('ph_date'),date:1},
+   {k:'sub-date',l:t('lbl_subDate'),ph:t('ph_date'),date:1}]},
  F_YOU_EXP(),REVIEW_STEP()]
 :[LANG_STEP(),TYPE_STEP(),LOOK_STEP(),
  {id:'cover',t:t('stepCover_t'),s:t('stepCover_s'),ic:'book',fields:[
@@ -720,13 +768,103 @@ const stepsFor=kind=>kind==='experiment'?[LANG_STEP(),TYPE_STEP(),LOOK_STEP(),
 let STEPS=stepsFor(S.draft.kind),LAST=STEPS.length-1;
 const req=()=>summary(); // every field on the cover must be filled
 const summary=()=>S.draft.kind==='experiment'
-  ?[['department',t('lbl_department')],['exp-no',t('lbl_expNo')],['exp-name',t('lbl_expName')],['exp-date',t('lbl_expDate')],['sub-date',t('lbl_subDate')],['prac-year',t('lbl_pracYear')],['session',t('lbl_session')],['name',t('lbl_name')],['academic-year',t('lbl_class')],['exam-code',t('lbl_examCode')],['roll',t('lbl_roll')],['reg-no',t('lbl_regNo')]]
+  ?[['department',t('lbl_department')],['exp-no',t('lbl_expNo')],['exp-name',t('lbl_expName')],['exp-date',t('lbl_expDate')],['sub-date',t('lbl_subDate')],['name',t('lbl_name')],['roll',t('lbl_roll')],['reg-no',t('lbl_regNo')],['session',t('lbl_session')]]
   :[['department',t('lbl_department')],['course-title',t('lbl_courseTitle')],['course-code',t('lbl_courseCode')],['session',t('lbl_session')],['prac-year',t('lbl_pracExamYear')],['name',t('lbl_name')],['academic-year',t('lbl_academicYear')],['exam-code',t('lbl_examCode')],['roll',t('lbl_roll')],['reg-no',t('lbl_regNo')]];
 const stepOf=k=>{const i=STEPS.findIndex(s=>s.fields&&s.fields.some(f=>f.k===k));return i<0?0:i};
 const missing=()=>req().filter(r=>!(S.draft[r[0]]||'').trim());
 let cur=0,busy=false,ack=false;
 
-const fieldHTML=(f,i)=>`<div class="fld${f.full?' full':''}" style="--i:${i}"><label for="f-${f.k}">${f.l}</label><input class="inp" id="f-${f.k}" data-k="${f.k}" type="text" placeholder="${esc(f.ph||'')}" autocomplete="off" maxlength="${f.max||70}"${f.mode?` inputmode="${f.mode}"`:''}${f.list?` list="depts-${LANG}"`:''}></div>`;
+const fieldHTML=(f,i)=>`<div class="fld${f.full?' full':''}" style="--i:${i}"><label for="f-${f.k}">${f.l}</label>${f.date?'<div class="dpw">':''}<input class="inp${f.date?' dp':''}" id="f-${f.k}" data-k="${f.k}" type="text" placeholder="${esc(f.ph||'')}" autocomplete="off" maxlength="${f.max||70}"${f.mode?` inputmode="${f.mode}"`:''}${f.list?` list="depts-${LANG}"`:''}${f.date?' readonly inputmode="none" data-date="1" aria-haspopup="dialog"':''}>${f.date?CAL+'</div>':''}</div>`;
+/* ================= DATE PICKER ================= */
+const CAL='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>';
+const BND='০১২৩৪৫৬৭৮৯',toLat=v=>String(v).replace(/[০-৯]/g,c=>BND.indexOf(c)),toLoc=v=>LANG==='bn'?String(v).replace(/\d/g,d=>BND[d]):String(v);
+const MON={en:['January','February','March','April','May','June','July','August','September','October','November','December'],
+  bn:['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর']};
+const WD={en:['Su','Mo','Tu','We','Th','Fr','Sa'],bn:['রবি','সোম','মঙ্গল','বুধ','বৃহ','শুক্র','শনি']};
+const WDF={en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],bn:['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার']};
+const DP={ov:null,inp:null,k:'',label:'',view:'d',y:0,m:0,ys:0,sel:null,t:0};
+function dpParse(v){const m=/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/.exec(toLat((v||'').trim()));if(!m)return null;
+  const d=new Date(+m[3],m[2]-1,+m[1]);return d.getFullYear()===+m[3]&&d.getMonth()===m[2]-1&&d.getDate()===+m[1]?d:null}
+function dpFmt(d){const p=n=>String(n).padStart(2,'0');return toLoc(`${p(d.getDate())}-${p(d.getMonth()+1)}-${d.getFullYear()}`)}
+function dpEnsure(){
+  if(DP.ov)return DP.ov;
+  const ov=document.createElement('div');ov.className='dpov';ov.hidden=true;
+  ov.innerHTML='<div class="dpc" role="dialog" aria-modal="true" tabindex="-1"></div>';
+  document.body.appendChild(ov);
+  ov.addEventListener('mousedown',e=>{if(e.target===ov)dpClose()});
+  ov.addEventListener('click',dpClick);ov.addEventListener('keydown',dpKey);
+  addEventListener('popstate',dpClose);addEventListener('hashchange',dpClose);
+  return DP.ov=ov;
+}
+function dpRender(){
+  const c=$('.dpc',DP.ov),L=LANG==='bn'?'bn':'en',sel=DP.sel,td=new Date(),
+    ic=p=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
+  const ae=document.activeElement,fk=ae&&c.contains(ae)?(ae.dataset.nav?`[data-nav="${ae.dataset.nav}"]`:ae.dataset.up?'[data-up]':ae.dataset.today?'[data-today]':null):null;
+  const big=sel?`${WDF[L][sel.getDay()]}, ${toLoc(sel.getDate())} ${MON[L][sel.getMonth()]} ${toLoc(sel.getFullYear())}`:t('dpNone');
+  const cls=(s,n)=>`dpd${s?' s':''}${n?' t':''}`;
+  let title,body;
+  if(DP.view==='d'){
+    title=`${MON[L][DP.m]} ${toLoc(DP.y)}`;
+    const first=new Date(DP.y,DP.m,1).getDay(),days=new Date(DP.y,DP.m+1,0).getDate();
+    let h=WD[L].map(w=>`<span class="dpw7">${w}</span>`).join('')+'<i></i>'.repeat(first);
+    for(let d=1;d<=days;d++){
+      const s=sel&&sel.getFullYear()===DP.y&&sel.getMonth()===DP.m&&sel.getDate()===d,n=td.getFullYear()===DP.y&&td.getMonth()===DP.m&&td.getDate()===d;
+      h+=`<button type="button" class="${cls(s,n)}" data-d="${d}" aria-label="${d} ${MON.en[DP.m]} ${DP.y}"${s?' aria-pressed="true"':''}>${toLoc(d)}</button>`}
+    body=`<div class="dpg">${h}</div>`;
+  }else if(DP.view==='m'){
+    title=toLoc(DP.y);
+    body=`<div class="dpg m">${MON[L].map((m,i)=>`<button type="button" class="${cls(sel&&sel.getFullYear()===DP.y&&sel.getMonth()===i,td.getFullYear()===DP.y&&td.getMonth()===i)}" data-mo="${i}">${m}</button>`).join('')}</div>`;
+  }else{
+    title=`${toLoc(DP.ys)} – ${toLoc(DP.ys+11)}`;
+    body=`<div class="dpg m">${Array.from({length:12},(_,i)=>{const y=DP.ys+i;return `<button type="button" class="${cls(sel&&sel.getFullYear()===y,td.getFullYear()===y)}" data-yr="${y}">${toLoc(y)}</button>`}).join('')}</div>`;
+  }
+  const arrow=(n,p)=>`<button type="button" class="dpa" data-nav="${n}" aria-label="${t(n<0?'dpPrev':'dpNext')}">${ic(p)}</button>`;
+  c.setAttribute('aria-label',DP.label);
+  c.innerHTML=`<div class="dph"><small>${esc(DP.label)}</small><b>${esc(big)}</b></div>`+
+    `<div class="dpn"><button type="button" class="dpt" data-up="1" aria-label="${t('dpChoose')}"><span>${title}</span>${ic('m6 9 6 6 6-6')}</button>${arrow(-1,'m15 6-6 6 6 6')}${arrow(1,'m9 6 6 6-6 6')}</div>`+
+    body+`<div class="dpf"><button type="button" data-clear="1"${sel?'':' disabled'}>${t('dpClear')}</button><button type="button" class="p" data-today="1">${t('dpToday')}</button></div>`;
+  if(!DP.ov.hidden)((fk&&$(fk,c))||c).focus({preventScroll:true});
+}
+function dpClick(e){
+  const b=e.target.closest('button');if(!b||b.disabled)return;const a=b.dataset;
+  if(a.d)dpPick(new Date(DP.y,DP.m,+a.d));
+  else if(a.mo){DP.m=+a.mo;DP.view='d';dpRender()}
+  else if(a.yr){DP.y=+a.yr;DP.view='m';dpRender()}
+  else if(a.nav){const n=+a.nav;
+    if(DP.view==='d'){DP.m+=n;if(DP.m<0){DP.m=11;DP.y--}else if(DP.m>11){DP.m=0;DP.y++}}
+    else if(DP.view==='m')DP.y+=n;else DP.ys+=12*n;
+    dpRender()}
+  else if(a.up){DP.view=DP.view==='d'?'m':DP.view==='m'?'y':'d';if(DP.view==='y')DP.ys=DP.y-4;dpRender()}
+  else if(a.today)dpPick(new Date());
+  else if(a.clear)dpPick(null);
+}
+function dpKey(e){
+  e.stopPropagation();const c=$('.dpc',DP.ov);
+  if(e.key==='Escape'){e.preventDefault();dpClose();return}
+  if(e.key==='Tab'){const f=$$('button:not(:disabled)',c);if(!f.length)return;const a=f[0],z=f[f.length-1],cur=document.activeElement;
+    if(e.shiftKey&&(cur===a||cur===c)){e.preventDefault();z.focus()}else if(!e.shiftKey&&cur===z){e.preventDefault();a.focus()}return}
+  const st={ArrowLeft:-1,ArrowRight:1,ArrowUp:-1,ArrowDown:1}[e.key];
+  if(st&&e.target.classList&&e.target.classList.contains('dpd')){
+    const cols=DP.view==='d'?7:3,l=$$('.dpd',c),j=l.indexOf(e.target)+(e.key==='ArrowUp'||e.key==='ArrowDown'?st*cols:st);
+    if(l[j]){e.preventDefault();l[j].focus()}}
+}
+function dpPick(d){
+  const v=d?dpFmt(d):'';DP.sel=d;DP.inp.value=v;onField(DP.k,v);dpRender();
+  clearTimeout(DP.t);DP.t=setTimeout(dpClose,RM?0:170);
+}
+function dpClose(){
+  const ov=DP.ov;if(!ov||ov.hidden||!ov.classList.contains('on'))return;
+  ov.classList.remove('on');clearTimeout(DP.t);DP.t=setTimeout(()=>{ov.hidden=true},RM?0:280);
+  const i=DP.inp;if(i&&document.contains(i))i.focus({preventScroll:true});
+}
+function openDate(inp,k){
+  const ov=dpEnsure();clearTimeout(DP.t);
+  DP.inp=inp;DP.k=k;DP.label=(($('label[for="f-'+k+'"]')||{}).textContent||'').trim();
+  const cur=dpParse(inp.value),b=cur||new Date();
+  DP.sel=cur;DP.y=b.getFullYear();DP.m=b.getMonth();DP.view='d';
+  dpRender();ov.hidden=false;void ov.offsetWidth;ov.classList.add('on');hl(k);
+  ($('.dpd.s',ov)||$('.dpd.t',ov)||$('.dpc',ov)).focus({preventScroll:true});
+}
 function bnNoticeHTML(){
   return `<div class="warnb" id="bnNotice" hidden><div><b>${t('bnNoticeTitle')}</b>${t('bnNoticeBody')}<div class="chips"><button type="button" class="cp" id="bnSwitch">${t('bnSwitchBtn')}</button><button type="button" class="cp" id="bnContinue">${t('bnContinueBtn')}</button></div></div></div>`;
 }
@@ -780,6 +918,9 @@ function bind(){
   const p=$('#panel');
   $$('input.inp',p).forEach(inp=>{
     const k=inp.dataset.k;inp.value=S.draft[k]||'';
+    if(inp.dataset.date){inp.addEventListener('focus',()=>hl(k));inp.addEventListener('blur',()=>hl(null));
+      inp.addEventListener('click',()=>openDate(inp,k));
+      inp.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'){e.preventDefault();openDate(inp,k)}});return}
     inp.addEventListener('input',()=>onField(k,inp.value));
     inp.addEventListener('focus',()=>hl(k));inp.addEventListener('blur',()=>hl(null));
     inp.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();
