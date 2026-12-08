@@ -600,7 +600,7 @@ const I18N={
  ph_fullName:{en:'e.g. Your full name',bn:'যেমন: আপনার পূর্ণ নাম'},
  lbl_coverTitle:{en:'Cover title',bn:'কভারের শিরোনাম'},
  lbl_studentName:{en:'Student Name',bn:'শিক্ষার্থীর নাম'},
- defaultTitle:{en:'Practical Notebook',bn:'প্র্যাকটিক্যাল খাতা'},
+ defaultTitle:{en:'Practical Notebook',bn:'প্র্যাকটিক্যাল নোটবুক'},
  deptPrefix:{en:'Department of ',bn:''},
  deptSuffix:{en:'',bn:' বিভাগ'},
  submittedBy:{en:'Submitted by',bn:'উপস্থাপনায়'},
@@ -664,6 +664,8 @@ function buildCover(tpl,kind){
   <div class="bot"><h4>${t('submittedBy')}</h4><dl>${R3(t('lbl_studentName'),'name')}${R3(t('lbl_roll'),'roll')}${R3(t('lbl_regNo'),'reg-no')}${R3(t('lbl_session'),'session')}</dl></div></div>`;
 }
 const DEFTITLE=()=>t('defaultTitle');
+const TITLE_KEYS=['title','exp-title'];
+const titleDef=k=>k==='title'?DEFTITLE():t('labReport');
 const insts=[];
 let LOGO_URL='';
 function renderCover(inst,kind,tpl){
@@ -734,7 +736,7 @@ function saving(){clearTimeout(saveT);saveT=setTimeout(persist,400)}
 const prev=mountCover($('#pvBox'),{anim:true});
 const exp=mountCover($('#exportHost'),{print:true});
 const SAMPLE_EN={title:'Practical Notebook',department:'Physics','course-title':'Electricity & Magnetism','course-code':'212808',session:'2023-24',name:'Your Name','academic-year':'Hons. 3rd year','exam-code':'2201',roll:'50','reg-no':'20230001','exp-no':'05','exp-date':'09-09-2026','sub-date':'20-11-2026','exp-name':'Determination of g using a simple pendulum','prac-year':'2026','exp-title':'LABORATORY REPORT'};
-const SAMPLE_BN={title:'প্র্যাকটিক্যাল খাতা',department:'পদার্থবিজ্ঞান','course-title':'তড়িৎ ও চুম্বকত্ব','course-code':'২১২৮০৮',session:'২০২৩-২৪',name:'আপনার নাম','academic-year':'অনার্স ৩য় বর্ষ','exam-code':'২২০১',roll:'৫০','reg-no':'২০২৩০০০১','exp-no':'০৫','exp-date':'০৯-০৯-২০২৬','sub-date':'২০-১১-২০২৬','exp-name':'সরল দোলকের সাহায্যে g নির্ণয়','prac-year':'২০২৬','exp-title':'ল্যাবরেটরি রিপোর্ট'};
+const SAMPLE_BN={title:'প্র্যাকটিক্যাল নোটবুক',department:'পদার্থবিজ্ঞান','course-title':'তড়িৎ ও চুম্বকত্ব','course-code':'২১২৮০৮',session:'২০২৩-২৪',name:'আপনার নাম','academic-year':'অনার্স ৩য় বর্ষ','exam-code':'২২০১',roll:'৫০','reg-no':'২০২৩০০০১','exp-no':'০৫','exp-date':'০৯-০৯-২০২৬','sub-date':'২০-১১-২০২৬','exp-name':'সরল দোলকের সাহায্যে g নির্ণয়','prac-year':'২০২৬','exp-title':'ল্যাবরেটরি রিপোর্ট'};
 const SAMPLE=()=>LANG==='bn'?SAMPLE_BN:SAMPLE_EN;
 const pvBox=$('#pvBox');
 new ResizeObserver(()=>fit(pvBox)).observe($('#pvs'));
@@ -1055,7 +1057,10 @@ function onField(k,v){
 function bind(){
   const p=$('#panel');
   $$('input.inp',p).forEach(inp=>{
-    const k=inp.dataset.k;inp.value=S.draft[k]||'';
+    const k=inp.dataset.k;
+    if(TITLE_KEYS.includes(k)&&(!(S.draft[k]||'').trim()||S.draft[k]==='প্র্যাকটিক্যাল খাতা'))S.draft[k]=titleDef(k); // write the default the cover already shows into the field itself
+    inp.value=S.draft[k]||'';
+    if(TITLE_KEYS.includes(k))inp.addEventListener('blur',()=>{if(!inp.value.trim()){inp.value=titleDef(k);onField(k,inp.value)}}); // emptied field gets its default back
     if(inp.dataset.date){inp.addEventListener('focus',()=>hl(k));inp.addEventListener('blur',()=>hl(null));
       inp.addEventListener('click',()=>openDate(inp,k));
       inp.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'){e.preventDefault();openDate(inp,k)}});return}
